@@ -1,0 +1,6 @@
+.env
+output/
+*.png
+*.jpg
+*.jpeg
+*.webp

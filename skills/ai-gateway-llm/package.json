@@ -1,0 +1,16 @@
+{
+  "name": "ai-gateway-llm",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ai": "^7.0.127"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "node --test \"scripts/test/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

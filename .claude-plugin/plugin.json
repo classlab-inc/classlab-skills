@@ -1,0 +1,9 @@
+{
+  "name": "classlab-skills",
+  "version": "0.1.0",
+  "description": "画像生成・別の LLM への質問・業務フローの動く図などのスキル 4 個と、レビュー用などのエージェント 10 個・/plan",
+  "author": { "name": "ClassLab Inc." },
+  "license": "MIT",
+  "homepage": "https://github.com/classlab-inc/classlab-skills",
+  "repository": "https://github.com/classlab-inc/classlab-skills"
+}

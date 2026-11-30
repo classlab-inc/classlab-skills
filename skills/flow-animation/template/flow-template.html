@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root {
+    --bg: #0a0c0f; --line: #232a32; --text: #e6edf3; --muted: #8b949e;
+    --cyan: #22d3ee; --green: #34d399; --amber: #f5a524; --red: #f87171; --violet: #a78bfa; --blue: #60a5fa; --pink: #f472b6;
+    --excel: #22a366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif; }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center center; }
+
+  header { position: absolute; left: 24px; right: 24px; top: 10px; height: 40px; display: flex; align-items: center; gap: 16px; }
+  h1 { font-size: 18px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+  .legend { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .legend .who { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--amber); background: #2a1f0b; }
+  .controls { display: flex; gap: 6px; }
+  button { background: #151a20; color: var(--text); border: 1px solid var(--line); border-radius: 8px; height: 30px;
+    min-width: 34px; padding: 0 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  button:hover { border-color: #3a434e; }
+  button.on { border-color: var(--cyan); color: var(--cyan); }
+
+  /* スイムレーンの行 */
+  .row { position: absolute; left: 16px; right: 16px; border-top: 1px solid var(--line); }
+  .row.alt { background: rgba(255,255,255,.018); }
+  .row.last { border-bottom: 1px solid var(--line); }
+  .row-label { position: absolute; left: 0; top: 0; bottom: 0; width: 120px; padding: 0 10px 0 16px; display: flex; flex-direction: column;
+    justify-content: center; gap: 3px; border-right: 1px solid var(--line); }
+  .row-label::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--row); box-shadow: 0 0 8px var(--row); }
+  .row-label b { font-size: 13px; color: var(--text); white-space: nowrap; }
+  .row-label span { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+  .divider { position: absolute; width: 1px; background: #2c343d; }
+  .empty-note { position: absolute; transform: translate(-50%, -50%); font-size: 12px; color: #4b5563; white-space: nowrap;
+    border: 1px dashed #2c343d; border-radius: 8px; padding: 5px 12px; }
+
+  /* 列の見出し（--accent は列ごとに JS で入れる） */
+  .col-head { position: absolute; height: 46px; display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .04em;
+    color: var(--accent); background: rgba(var(--accent-rgb), .12); border: 1px solid rgba(var(--accent-rgb), .45); }
+  .col-title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .metrics { margin-left: auto; display: flex; gap: 6px; }
+  .metric { min-width: 70px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 9px; background: #0d1014;
+    font-size: 10.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .metric b { display: block; font-size: 15px; color: var(--text); font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .metric.warn b { color: var(--amber); }
+  .metric.good b { color: var(--green); }
+  .metric.man b { color: #fbbf24; }
+
+  .col { position: absolute; }
+  svg.layer { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  svg.edges { z-index: 1; }
+  .nodes { position: absolute; inset: 0; z-index: 2; }
+  svg.particles { z-index: 3; }
+  svg.agents { z-index: 4; }
+
+  .edge { fill: none; stroke: #2c343d; stroke-width: 2; stroke-dasharray: 5 7; transition: stroke .2s; }
+  .edge.active { stroke: var(--accent); stroke-dasharray: none; stroke-width: 2.4; filter: url(#glow-soft); }
+  .edge.exception.active { stroke: var(--amber); }
+  .edge.loop.active { stroke: var(--red); }
+  .guide { fill: none; stroke: #1b2129; stroke-width: 1.5; stroke-dasharray: 2 6; }
+  .wear { fill: none; stroke: rgba(245,165,36,.07); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .edge-label { font-size: 10.5px; fill: var(--muted); font-family: inherit; }
+
+  .node { position: absolute; transform: translate(-50%, -50%); border: 1px solid #2a323b; border-radius: 10px; background: #12161b;
+    padding: 6px 9px; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px;
+    transition: border-color .2s, box-shadow .2s; }
+  .node .nhead { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .node .ico { width: 15px; height: 15px; flex: none; color: var(--muted); }
+  .node .ico svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .node .nsub { font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .node .nstat { font-size: 10px; color: var(--amber); font-family: ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; }
+  .node.busy { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .25), 0 0 16px rgba(var(--accent-rgb), .3); }
+  .node.flash { border-color: var(--red); box-shadow: 0 0 18px rgba(248,113,113,.45); }
+  .node.pulse { box-shadow: 0 0 22px rgba(52,211,153,.45); border-color: var(--green); }
+  .node.kind-desk { border-color: rgba(245,165,36,.35); background: #14120d; }
+  .node.kind-desk .nstat { margin-left: 8px; font-weight: 700; }
+  .node.kind-tile { align-items: center; justify-content: center; padding: 4px 2px; gap: 3px; }
+  .node.kind-tile .ico { color: var(--excel); width: 17px; height: 17px; }
+  .node.kind-tile .ico svg { width: 17px; height: 17px; }
+  .node.kind-tile .tname { font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .node.kind-tile.paper .ico { color: var(--muted); }
+  .node.kind-store .ico { color: var(--muted); }
+  .node.kind-system .ico { color: var(--blue); }
+  .node.kind-sink .ico { color: var(--green); }
+  .node.kind-hub { background: linear-gradient(160deg, rgba(96,165,250,.13), rgba(34,211,238,.06)); border-color: rgba(96,165,250,.55); }
+  .node.kind-hub .nhead { font-size: 13.5px; }
+  .node.kind-hub .ico { color: var(--blue); }
+  .node.kind-ai { background: linear-gradient(160deg, rgba(34,211,238,.10), rgba(167,139,250,.10)); border-color: rgba(167,139,250,.5); }
+  .node.kind-ai .ico { color: var(--violet); }
+  .node.kind-ai.busy { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(34,211,238,.3), 0 0 24px rgba(167,139,250,.35); }
+  .chips { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 4px; margin-top: 4px; }
+  .chip { font-size: 9.5px; text-align: center; padding: 2px 0; border-radius: 5px; border: 1px solid #2a323b; color: var(--muted);
+    background: #0f1317; white-space: nowrap; transition: all .12s; }
+  .chip.lit { color: #04141a; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), .6); font-weight: 700; }
+  .node.kind-ai .chip.lit, .node.kind-hub .chip.lit { background: var(--cyan); border-color: var(--cyan); }
+  .node.kind-hub .chip { font-size: 9px; }
+  .node.kind-hub .chip .x { color: var(--excel); margin-right: 2px; }
+  .node.kind-hub .chip.lit .x { color: #04141a; }
+  .node.kind-hub .chip .x.m { color: #93c5fd; }
+
+  .particle-head { filter: url(#glow); }
+  .trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { font-size: 10px; font-family: inherit; font-weight: 700; }
+
+  /* 担当者（人） */
+  .agent .body { fill: #2a1f0b; stroke: var(--amber); stroke-width: 1.8; }
+  .agent .glyph { fill: var(--amber); }
+  .agent .ring-bg { fill: none; stroke: rgba(245,165,36,.18); stroke-width: 3; }
+  .agent .ring { fill: none; stroke: var(--amber); stroke-width: 3; stroke-linecap: round; filter: url(#glow-soft); }
+  .agent .name { font-size: 9.5px; font-weight: 700; fill: var(--amber); }
+  .agent.idle .body { stroke: #6b5a33; }
+  .agent.idle .glyph, .agent.idle .name { fill: #8a7444; }
+  .bubble { position: absolute; z-index: 6; transform: translate(-50%, -100%); padding: 3px 8px; border-radius: 7px; font-size: 10.5px;
+    font-weight: 700; white-space: nowrap; pointer-events: none; color: #fde68a; background: #231a08; border: 1px solid rgba(245,165,36,.7);
+    box-shadow: 0 0 12px rgba(245,165,36,.25); }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg);
+    background: #231a08; border-right: 1px solid rgba(245,165,36,.7); border-bottom: 1px solid rgba(245,165,36,.7); }
+  .bubble.walk { color: #d6c49a; border-style: dashed; font-weight: 400; }
+
+  .popup { position: absolute; transform: translate(-50%, 0); z-index: 5; padding: 4px 9px; border-radius: 8px; font-size: 11px;
+    font-weight: 700; white-space: nowrap; pointer-events: none; }
+  .popup.red { background: #2a1214; color: #fecaca; border: 1px solid rgba(248,113,113,.7); box-shadow: 0 0 16px rgba(248,113,113,.35); }
+  .popup.amber { background: #2a1f0b; color: #fde68a; border: 1px solid rgba(245,165,36,.7); box-shadow: 0 0 16px rgba(245,165,36,.3); }
+
+  /* 人の工数 */
+  .effort { position: absolute; border: 1px solid var(--line); border-radius: 10px; background: #0d1014; padding: 7px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .eff-head { display: flex; align-items: baseline; gap: 10px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .eff-head b { font-size: 12px; color: var(--text); }
+  .eff-head .total { font-size: 15px; font-weight: 700; color: #fbbf24; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .eff-head .per { margin-left: auto; }
+  .eff-head .per em { font-style: normal; color: var(--text); font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .tl { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); }
+  .tl .who { width: 44px; color: var(--amber); font-weight: 700; white-space: nowrap; overflow: hidden; }
+  .tl canvas { flex: 1; height: 12px; border-radius: 3px; background: #14181d; }
+  .tl .util { width: 66px; text-align: right; white-space: nowrap; }
+  .tl .util em { font-style: normal; color: var(--text); font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .mix { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); }
+  .mix .lbl { width: 44px; }
+  .mix .track2 { flex: 1; height: 12px; border-radius: 3px; background: #14181d; position: relative; overflow: hidden; }
+  .mix .bar { position: absolute; left: 0; top: 0; bottom: 0; display: flex; }
+  .mix .bar i { display: block; height: 100%; }
+  .mix .pct { width: 66px; text-align: right; white-space: nowrap; }
+  .keys { display: flex; gap: 10px; font-size: 10px; color: var(--muted); flex-wrap: nowrap; white-space: nowrap; }
+  .keys span { display: inline-flex; align-items: center; gap: 4px; }
+  .keys i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  footer { position: absolute; left: 24px; right: 24px; bottom: 6px; height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #caption { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  #caption::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  #caption.fade { animation: cap-in .35s ease-out; }
+  @keyframes cap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  footer .note { font-size: 11px; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header>
+      <h1 id="title"></h1>
+      <div class="legend" id="legend"></div>
+      <div class="controls">
+        <button id="btn-play" title="Space キーでも切り替えられます">一時停止</button>
+        <button data-speed="0.5">0.5x</button>
+        <button data-speed="1" class="on">1x</button>
+        <button data-speed="2">2x</button>
+        <button id="btn-reset">最初から</button>
+      </div>
+    </header>
+    <div id="grid"></div>
+    <div id="cols"></div>
+    <footer>
+      <div id="caption"></div>
+      <span class="note" id="note"></span>
+    </footer>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<script>
+'use strict';
+
+/*__SCENARIO__*/
+
+// ============================================================
+// ここから下はエンジン。業務ごとの書き換えは上の SCENARIO だけで行う。
+// 項目の意味は reference/scenario-spec.md を見る。
+// ============================================================
+if (typeof SCENARIO !== 'object' || !SCENARIO) throw new Error('SCENARIO が定義されていない（scripts/build.mjs でシナリオを埋め込む）');
+
+const STAGE = { width: 1280, height: 720, ...(SCENARIO.stage || {}) };
+const GRID = { top: 112, rowH: 90, ...(SCENARIO.grid || {}) };
+const ROWS = SCENARIO.rows;
+const FLOWS = SCENARIO.flows;
+const FLOW = Object.fromEntries(FLOWS.map(f => [f.id, f]));
+const AMBER = '#f5a524', RED = '#f87171', CYAN = '#22d3ee', GREEN = '#34d399';
+const WALK_COLOR = SCENARIO.walkColor || '#6b7280';
+const TRAIL_LENGTH = SCENARIO.trailLength ?? 8;
+const TAG_EVERY = SCENARIO.tagEvery ?? 3;
+const DEFAULT_W = 110, DEFAULT_H = 54;
+const FOOTER_H = 34;
+const EFFORT = SCENARIO.effort === false ? null
+  : { label: '人の工数', sub: '担当者が使った時間（画面上の秒）', minSeconds: 45, ...(SCENARIO.effort || {}) };
+const hasStaffStep = steps => steps.some(s => s.staff || (s.steps && hasStaffStep(s.steps)));
+// 工数の内訳に出す業務＝どこかの列で人の手順がある業務
+const HUMAN_FLOWS = FLOWS.filter(f => SCENARIO.cols.some(c => c.plans && c.plans[f.id] && hasStaffStep(c.plans[f.id])));
+
+const BUILTIN_ICONS = {
+  building: '<path d="M4 21V6l7-3v18M11 21V9l9 3v9M2 21h20M7 9h1M7 13h1M7 17h1M15 14h1M15 18h1"/>',
+  home: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+  desk: '<path d="M3 10h18M5 10v9M19 10v9M8 6h8v4H8z"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  spark: '<path d="M12 3l1.9 5.3L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  robot: '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9 16h6"/><circle cx="12" cy="3.5" r="1"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 8.6 4.6 4.6 0 0 1 17.6 18z"/>',
+  sheet: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
+  doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  fax: '<rect x="3" y="9" width="18" height="10" rx="2"/><path d="M7 9V4h10v5M7 19v-4h10v4M17 13h1"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  truck: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+};
+const ICONS = { ...BUILTIN_ICONS, ...(SCENARIO.icons || {}) };
+
+const NS = 'http://www.w3.org/2000/svg';
+const ROW_INDEX = Object.fromEntries(ROWS.map((r, i) => [r.id, i]));
+const rowCenter = id => ROW_INDEX[id] * GRID.rowH + GRID.rowH / 2 + 4;
+const rowAt = y => Math.max(0, Math.min(ROWS.length - 1, Math.floor(y / GRID.rowH)));
+
+function rgbOf(hex) {
+  let h = String(hex).replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
+function setAccent(el, color) {
+  el.style.setProperty('--accent', color);
+  el.style.setProperty('--accent-rgb', rgbOf(color));
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function anchor(node, side, d = 0) {
+  const w = node.w, h = node.h;
+  if (side === 'l') return { x: node.x - w / 2, y: node.y + d };
+  if (side === 'b') return { x: node.x + d, y: node.y + h / 2 };
+  if (side === 't') return { x: node.x + d, y: node.y - h / 2 };
+  return { x: node.x + w / 2, y: node.y + d };
+}
+
+function orthoPoints(a, b, fs, ts) {
+  const vert = s => s === 't' || s === 'b';
+  if (vert(fs) && vert(ts)) {
+    if (Math.abs(a.x - b.x) < 1) return [a, b];
+    const y = (a.y + b.y) / 2; return [a, { x: a.x, y }, { x: b.x, y }, b];
+  }
+  if (!vert(fs) && !vert(ts)) {
+    if (Math.abs(a.y - b.y) < 1) return [a, b];
+    const x = (a.x + b.x) / 2; return [a, { x, y: a.y }, { x, y: b.y }, b];
+  }
+  if (vert(fs)) return [a, { x: a.x, y: b.y }, b];
+  return [a, { x: b.x, y: a.y }, b];
+}
+
+function roundedPath(pts, r = 10) {
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1], p = pts[i], p1 = pts[i + 1];
+    const l0 = Math.hypot(p.x - p0.x, p.y - p0.y), l1 = Math.hypot(p1.x - p.x, p1.y - p.y);
+    const rr = Math.min(r, l0 / 2, l1 / 2);
+    const a = { x: p.x - (p.x - p0.x) / l0 * rr, y: p.y - (p.y - p0.y) / l0 * rr };
+    const b = { x: p.x + (p1.x - p.x) / l1 * rr, y: p.y + (p1.y - p.y) / l1 * rr };
+    d += ` L${a.x},${a.y} Q${p.x},${p.y} ${b.x},${b.y}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + ` L${last.x},${last.y}`;
+}
+
+function autoLabel(pts) {
+  let best = null;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!best || len > best.len) best = { a, b, len };
+  }
+  const horizontal = Math.abs(best.b.y - best.a.y) < 1;
+  const mx = (best.a.x + best.b.x) / 2, my = (best.a.y + best.b.y) / 2;
+  return horizontal ? { x: mx, y: my - 7, anchor: 'middle' } : { x: mx + 7, y: my + 4, anchor: 'start' };
+}
+
+// 折れ線の長さと、そこを t（0〜1）進んだ位置
+function polyline(pts) {
+  const segs = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+    segs.push({ a: pts[i], b: pts[i + 1], len, at: total });
+    total += len;
+  }
+  return { pts, segs, total };
+}
+function pointAt(pl, t) {
+  const d = Math.min(1, Math.max(0, t)) * pl.total;
+  for (const s of pl.segs) {
+    if (d <= s.at + s.len || s === pl.segs[pl.segs.length - 1]) {
+      const k = s.len ? (d - s.at) / s.len : 0;
+      return { x: s.a.x + (s.b.x - s.a.x) * k, y: s.a.y + (s.b.y - s.a.y) * k };
+    }
+  }
+  return { ...pl.pts[0] };
+}
+function dedupe(pts) {
+  const out = [];
+  for (const p of pts) {
+    const q = out[out.length - 1];
+    if (!q || Math.abs(q.x - p.x) > 0.5 || Math.abs(q.y - p.y) > 0.5) out.push(p);
+  }
+  return out;
+}
+
+class Column {
+  constructor(cfg, index, root) {
+    this.cfg = cfg;
+    this.index = index;
+    this.color = cfg.color || (index === 0 ? AMBER : CYAN);
+    const height = ROWS.length * GRID.rowH;
+    this.height = height;
+
+    this.head = document.createElement('div');
+    this.head.className = `col-head ${cfg.id}`;
+    setAccent(this.head, this.color);
+    Object.assign(this.head.style, { left: `${cfg.left}px`, width: `${cfg.width}px`, top: `${GRID.top - 52}px` });
+    this.head.innerHTML = `
+      <span class="pill">${escapeHtml(cfg.badge || '')}</span><span class="col-title">${escapeHtml(cfg.title || '')}</span>
+      <div class="metrics">
+        <div class="metric good">完了<b data-m="done">0</b></div>
+        <div class="metric warn">未処理<b data-m="queue">0</b></div>
+        <div class="metric">開いた画面<b data-m="screens">0</b></div>
+        <div class="metric man">人の工数<b data-m="effort">0</b></div>
+      </div>`;
+    root.appendChild(this.head);
+    this.metricEls = Object.fromEntries([...this.head.querySelectorAll('[data-m]')].map(e => [e.dataset.m, e]));
+
+    this.el = document.createElement('div');
+    this.el.className = `col ${cfg.id}`;
+    setAccent(this.el, this.color);
+    Object.assign(this.el.style, { left: `${cfg.left}px`, top: `${GRID.top}px`, width: `${cfg.width}px`, height: `${height}px` });
+    root.appendChild(this.el);
+    const box = { width: cfg.width, height, viewBox: `0 0 ${cfg.width} ${height}` };
+    this.edgeSvg = svgEl('svg', { class: 'layer edges', ...box }, this.el);
+    this.guideG = svgEl('g', {}, this.edgeSvg);
+    this.wearG = svgEl('g', {}, this.edgeSvg);
+    this.nodeLayer = document.createElement('div');
+    this.nodeLayer.className = 'nodes';
+    this.el.appendChild(this.nodeLayer);
+    this.partSvg = svgEl('svg', { class: 'layer particles', ...box }, this.el);
+    this.agentSvg = svgEl('svg', { class: 'layer agents', ...box }, this.el);
+
+    for (const e of cfg.empty || []) {
+      const note = document.createElement('div');
+      note.className = 'empty-note';
+      note.style.left = `${e.x}px`;
+      note.style.top = `${rowCenter(e.row) - 4 + (e.dy || 0)}px`;
+      note.textContent = e.text;
+      this.nodeLayer.appendChild(note);
+    }
+    this.buildNodes();
+    this.buildEdges();
+    this.buildWalk();
+    this.buildAgents();
+    this.buildGuides();
+    this.buildEffortPanel(root);
+    this.reset();
+  }
+
+  buildNodes() {
+    this.nodes = {};
+    this.desk = null;
+    this.chipOwner = {};
+    for (const n of this.cfg.nodes) {
+      if (!(n.row in ROW_INDEX)) throw new Error(`${this.cfg.id} の場所 ${n.id}: 行 ${n.row} が無い`);
+      n.y = rowCenter(n.row);
+      n.w = n.w || DEFAULT_W;
+      n.h = n.h || DEFAULT_H;
+      const chips = (n.chips || []).map(c => (typeof c === 'string' ? { label: c } : c));
+      const el = document.createElement('div');
+      el.className = `node kind-${n.kind || 'source'}${n.paper ? ' paper' : ''}`;
+      Object.assign(el.style, { left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px` });
+      if (n.kind === 'tile') {
+        const icon = ICONS[n.icon || (n.paper ? 'doc' : 'sheet')] || '';
+        el.innerHTML = `<span class="ico"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="tname">${escapeHtml(n.label)}</span>`;
+      } else {
+        const chipHtml = chips.length ? `<div class="chips" style="--n:${chips.length}">${chips.map(c =>
+          `<span class="chip">${n.kind === 'hub' ? `<span class="x${c.mail ? ' m' : ''}">${c.mail ? '✉' : '▦'}</span>` : ''}${escapeHtml(c.label)}</span>`).join('')}</div>` : '';
+        const stat = n.kind === 'desk' ? '<span class="nstat"></span>' : '';
+        const head = `<div class="nhead"><span class="ico"><svg viewBox="0 0 24 24">${ICONS[n.icon] || ''}</svg></span><span>${escapeHtml(n.label)}</span>${stat}</div>`;
+        const sub = n.sub ? `<div class="nsub">${escapeHtml(n.sub)}</div>` : '';
+        el.innerHTML = head + sub + chipHtml;
+      }
+      this.nodeLayer.appendChild(el);
+      const node = { cfg: n, el, statEl: el.querySelector('.nstat'), chipEls: [...el.querySelectorAll('.chip')], chips,
+        hasChipIds: chips.some(c => c.id), queue: [], working: [], busy: 0, chipLit: [] };
+      this.nodes[n.id] = node;
+      chips.forEach((c, i) => { if (c.id) this.chipOwner[c.id] = { node, i }; });
+      if (n.kind === 'desk') {
+        if (this.desk) throw new Error(`${this.cfg.id}: 机（kind: 'desk'）が 2 つある`);
+        this.desk = node;
+      }
+    }
+  }
+
+  buildEdges() {
+    this.edges = {};
+    for (const e of this.cfg.edges) {
+      const from = this.nodes[e.from], to = this.nodes[e.to];
+      if (!from || !to) throw new Error(`${this.cfg.id}: 線のつなぎ先が無い: ${e.from} → ${e.to}`);
+      const fs = e.fromSide || 'r', ts = e.toSide || 'l';
+      const pts = orthoPoints(anchor(from.cfg, fs, e.fromDx), anchor(to.cfg, ts, e.toDx), fs, ts);
+      const path = svgEl('path', { d: roundedPath(pts), class: `edge ${e.kind || ''}` }, this.edgeSvg);
+      if (e.label) {
+        const auto = autoLabel(pts);
+        const [x, y] = e.labelPos || [auto.x, auto.y];
+        const t = svgEl('text', { x, y, 'text-anchor': e.labelPos ? (e.anchor || 'middle') : auto.anchor, class: 'edge-label' }, this.edgeSvg);
+        t.textContent = e.label;
+      }
+      const len = path.getTotalLength();
+      const speed = e.speed || this.cfg.flySpeed || 300;
+      this.edges[`${e.from}>${e.to}`] = { cfg: e, path, len, travel: Math.max(0.25, len / speed), carrying: 0 };
+    }
+    for (const [flow, steps] of Object.entries(this.cfg.plans || {})) this.checkSteps(flow, steps);
+  }
+
+  checkSteps(flow, steps) {
+    for (const s of steps) {
+      if (s.fly && !this.edges[s.fly]) throw new Error(`${this.cfg.id} の ${flow}: 線 ${s.fly} が無い`);
+      if (s.staff && !this.nodes[s.staff]) throw new Error(`${this.cfg.id} の ${flow}: 場所 ${s.staff} が無い`);
+      if (s.staff && !this.desk) throw new Error(`${this.cfg.id} の ${flow}: 人の手順があるのに机（kind: 'desk'）が無い`);
+      if (s.sys && !this.nodes[s.sys]) throw new Error(`${this.cfg.id} の ${flow}: 場所 ${s.sys} が無い`);
+      if (s.done && !this.nodes[s.done]) throw new Error(`${this.cfg.id} の ${flow}: 場所 ${s.done} が無い`);
+      if (s.steps) this.checkSteps(flow, s.steps);
+    }
+  }
+
+  // 担当者が歩く道の設定。横の通路（corridor）・タイルの帯（band）・タイルの隙間（gaps）
+  buildWalk() {
+    const tiles = Object.values(this.nodes).map(n => n.cfg).filter(n => n.kind === 'tile').sort((a, b) => a.x - b.x);
+    const band = tiles.length
+      ? { top: Math.min(...tiles.map(t => t.y - t.h / 2)), bottom: Math.max(...tiles.map(t => t.y + t.h / 2)) }
+      : null;
+    const gaps = [];
+    if (tiles.length) {
+      gaps.push(tiles[0].x - tiles[0].w / 2 - 6);
+      for (let i = 0; i < tiles.length - 1; i++) {
+        gaps.push((tiles[i].x + tiles[i].w / 2 + tiles[i + 1].x - tiles[i + 1].w / 2) / 2);
+      }
+      gaps.push(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2 + 6);
+    }
+    let corridor = null;
+    const w = SCENARIO.walk || {};
+    if (w.corridorRow) {
+      if (!(w.corridorRow in ROW_INDEX)) throw new Error(`walk.corridorRow の行 ${w.corridorRow} が無い`);
+      corridor = rowCenter(w.corridorRow) + (w.corridorOffset ?? 16);
+    } else if (this.desk) {
+      const di = ROW_INDEX[this.desk.cfg.row];
+      const nextIsTile = band !== null && rowAt(band.top) === di + 1;
+      corridor = (di + 1 < ROWS.length && !nextIsTile) ? rowCenter(ROWS[di + 1].id) + 16 : (di + 1) * GRID.rowH - 12;
+    }
+    this.walk = { band, gaps, corridor };
+  }
+
+  // 担当者が立つ位置（机なら席、それ以外は場所の上）
+  standPoint(id, agent) {
+    if (this.desk && id === this.desk.cfg.id) return { ...agent.seat };
+    const n = this.nodes[id].cfg;
+    const st = n.stand || {};
+    return { x: n.x + (st.dx || 0), y: n.y - n.h / 2 - 10 + (st.dy || 0) };
+  }
+
+  // 歩く道筋。同じ行なら L 字、違う行なら 通路 → タイルの隙間 → 目的地 の順に縦横で結ぶ
+  walkPath(p, q) {
+    if (rowAt(p.y) === rowAt(q.y)) return Math.abs(p.y - q.y) > 2 ? [p, { x: p.x, y: q.y }, q] : [p, q];
+    if (p.y > q.y) return this.walkPath(q, p).reverse();
+    const { corridor, band, gaps } = this.walk;
+    const pts = [p];
+    let y = p.y;
+    if (corridor !== null && p.y < corridor && corridor < q.y) { pts.push({ x: p.x, y: corridor }); y = corridor; }
+    let x = q.x;
+    if (band && y < band.top && q.y > band.bottom && gaps.length) {
+      const want = y === p.y ? (p.x + q.x) / 2 : q.x;
+      x = gaps.reduce((a, g) => (Math.abs(g - want) < Math.abs(a - want) ? g : a), gaps[0]);
+    }
+    pts.push({ x, y }, { x, y: q.y }, q);
+    return dedupe(pts);
+  }
+
+  buildAgents() {
+    const desk = this.desk;
+    const list = this.cfg.agents || (desk ? [{ name: '担当者' }] : []);
+    if (list.length && !desk) throw new Error(`${this.cfg.id}: 担当者がいるのに机（kind: 'desk'）が無い`);
+    this.agents = list.map((a, i) => {
+      const seat = { x: desk.cfg.x + (a.seat?.dx ?? 18 + i * 64), y: desk.cfg.y + (a.seat?.dy ?? 8) };
+      const g = svgEl('g', { class: 'agent idle' }, this.agentSvg);
+      svgEl('circle', { r: 15, class: 'ring-bg' }, g);
+      const ring = svgEl('circle', { r: 15, class: 'ring', 'stroke-dasharray': `0 ${2 * Math.PI * 15}`, transform: 'rotate(-90)' }, g);
+      svgEl('circle', { r: 11, class: 'body' }, g);
+      svgEl('circle', { cx: 0, cy: -3.2, r: 3.4, class: 'glyph' }, g);
+      svgEl('path', { d: 'M-6,7.2 Q-6,1.6 0,1.6 Q6,1.6 6,7.2 Z', class: 'glyph' }, g);
+      const name = svgEl('text', { y: 25, 'text-anchor': 'middle', class: 'name' }, g);
+      name.textContent = a.name;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.style.display = 'none';
+      this.el.appendChild(bubble);
+      return { name: a.name, seat, g, ring, bubble };
+    });
+  }
+
+  // 担当者が行く場所（机以外）への道を、薄い点線で先に描いておく
+  buildGuides() {
+    if (!this.agents.length) return;
+    const stations = new Set();
+    const deskId = this.desk.cfg.id;
+    const walk = list => list.forEach(s => { if (s.staff && s.staff !== deskId) stations.add(s.staff); if (s.steps) walk(s.steps); });
+    Object.values(this.cfg.plans || {}).forEach(walk);
+    const from = this.agents[0].seat;
+    for (const id of stations) {
+      const pts = this.walkPath(from, this.standPoint(id, this.agents[0]));
+      svgEl('polyline', { points: pts.map(p => `${p.x},${p.y}`).join(' '), class: 'guide' }, this.guideG);
+    }
+  }
+
+  buildEffortPanel(root) {
+    this.effEls = null;
+    if (!EFFORT) return;
+    const top = GRID.top + this.height + 8;
+    const el = document.createElement('div');
+    el.className = `effort ${this.cfg.id}`;
+    setAccent(el, this.color);
+    Object.assign(el.style, { left: `${this.cfg.left}px`, width: `${this.cfg.width}px`, top: `${top}px`, height: `${STAGE.height - FOOTER_H - top}px` });
+    el.innerHTML = `
+      <div class="eff-head"><b>${escapeHtml(EFFORT.label)}</b><span class="total" data-e="total">0 秒</span>
+        <span data-e="split">作業 0 秒・行き来 0 秒</span><span class="per">1 件あたり <em data-e="per">-</em></span></div>
+      ${this.agents.map((a, i) => `<div class="tl"><span class="who">${escapeHtml(a.name)}</span><canvas></canvas><span class="util">稼働 <em data-u="${i}">0%</em></span></div>`).join('')}
+      <div class="mix"><span class="lbl">内訳</span><div class="track2"><div class="bar" data-e="bar"></div></div><span class="pct" data-e="ratio"></span></div>
+      <div class="keys">${HUMAN_FLOWS.map(f => `<span><i style="background:${f.color}"></i>${escapeHtml(f.label)}</span>`).join('')}
+        <span><i style="background:${WALK_COLOR}"></i>行き来・画面の切り替え</span><span><i style="background:#14181d;border:1px solid #2a323b"></i>手が空いている</span></div>`;
+    root.appendChild(el);
+    this.effEls = Object.fromEntries([...el.querySelectorAll('[data-e]')].map(e => [e.dataset.e, e]));
+    this.utilEls = [...el.querySelectorAll('[data-u]')];
+    this.canvases = [...el.querySelectorAll('canvas')];
+    this.barSegs = {};
+    for (const key of [...HUMAN_FLOWS.map(f => f.id), 'walk']) {
+      const i = document.createElement('i');
+      i.style.background = key === 'walk' ? WALK_COLOR : FLOW[key].color;
+      this.effEls.bar.appendChild(i);
+      this.barSegs[key] = i;
+    }
+  }
+
+  reset() {
+    for (const n of Object.values(this.nodes)) { n.queue = []; n.working = []; n.busy = 0; n.chipLit = []; }
+    for (const e of Object.values(this.edges)) e.carrying = 0;
+    this.partSvg.replaceChildren();
+    this.wearG.replaceChildren();
+    this.items = [];
+    this.inbox = [];
+    this.bursts = [];
+    this.rng = makeRng(this.cfg.seed ?? (7 + this.index * 4));
+    this.stats = { done: 0, screens: 0, work: {}, walk: 0 };
+    for (const p of this.popups || []) p.el.remove();
+    this.popups = [];
+    this.flowSeq = {};
+    for (const a of this.agents) {
+      Object.assign(a, { pos: { ...a.seat }, state: 'idle', job: null, step: null, path: null, t: 0, dur: 0, at: this.desk.cfg.id, target: null,
+        samples: [], sampleAcc: 0, busyTime: 0 });
+    }
+    this.updateMetrics(0);
+  }
+
+  lightChip(id, until) {
+    const o = this.chipOwner[id];
+    if (!o) throw new Error(`${this.cfg.id}: チップ ${id} がどの場所にも無い`);
+    o.node.chipLit[o.i] = until;
+  }
+
+  // ---- 情報（ジョブ）の進め方 ----
+  spawn(flow, now) {
+    const plan = (this.cfg.plans || {})[flow.id];
+    if (!plan) return;
+    const n = (this.flowSeq[flow.id] = (this.flowSeq[flow.id] || 0) + 1);
+    const g = svgEl('g', {}, this.partSvg);
+    const trail = svgEl('path', { class: 'trail', 'stroke-width': 3, 'stroke-opacity': 0.35 }, g);
+    const head = svgEl('circle', { r: 4.4, class: 'particle-head' }, g);
+    const tag = (TAG_EVERY > 0 && n % TAG_EVERY === 1 % TAG_EVERY) ? svgEl('text', { class: 'tag', 'text-anchor': 'start' }, g) : null;
+    if (tag) tag.textContent = flow.label;
+    const color = this.color;
+    const item = { flow: flow.id, steps: plan.slice(), i: 0, born: now, g, trail, head, tag, color, base: color, hist: [], pos: { x: 0, y: 0 }, agent: null };
+    const first = plan[0];
+    const startNode = first.fly ? first.fly.split('>')[0] : first.sys || (this.desk ? this.desk.cfg.id : (first.staff || first.done || first.at));
+    const sn = this.nodes[startNode].cfg;
+    item.pos = { x: sn.x, y: sn.y };
+    this.items.push(item);
+    this.next(item, now);
+  }
+
+  // branch・error を先に評価して、次に実行する手順まで進める
+  resolve(item) {
+    for (;;) {
+      const s = item.steps[item.i];
+      if (!s || (s.branch === undefined && s.error === undefined)) return s;
+      const p = s.branch !== undefined ? s.branch : s.error;
+      if (this.rng() < p) {
+        item.steps.splice(item.i + 1, 0, ...s.steps);
+        const node = this.nodes[s.at];
+        if (!node) throw new Error(`${this.cfg.id} の ${item.flow}: 分岐の場所 ${s.at} が無い`);
+        if (s.error !== undefined) { item.color = RED; this.flash(node); this.popup(node, s.popup, 'red'); emitEvent(this.cfg.id, 'error', item.flow); }
+        else { item.color = AMBER; this.popup(node, s.popup, 'amber'); emitEvent(this.cfg.id, 'branch', item.flow); }
+      }
+      item.i++;
+    }
+  }
+
+  next(item, now) {
+    const s = this.resolve(item);
+    if (!s) return;
+    if (s.done) {
+      for (const id of s.log || []) this.lightChip(id, now + 0.6);
+      return this.complete(item, this.nodes[s.done]);
+    }
+    if (s.fly) {
+      const edge = this.edges[s.fly];
+      edge.carrying++;
+      item.state = { phase: 'fly', edge, t: 0 };
+      return;
+    }
+    if (s.sys) {
+      const node = this.nodes[s.sys];
+      node.queue.push(item);
+      item.state = { phase: 'sys', node, wait: true };
+      return;
+    }
+    if (s.staff) {
+      if (item.agent) return this.agentDo(item.agent, item, s);
+      item.state = { phase: 'inbox' };
+      item.qt = now;
+      this.inbox.push(item);
+      return;
+    }
+    throw new Error(`${this.cfg.id} の ${item.flow}: 手順の形が分からない: ${JSON.stringify(s)}`);
+  }
+
+  // 担当者に手順を 1 つやらせる（違う場所なら歩いてから）
+  agentDo(agent, item, step) {
+    agent.job = item;
+    agent.step = step;
+    item.agent = agent;
+    item.state = { phase: 'carried' };
+    const target = this.standPoint(step.staff, agent);
+    if (Math.hypot(target.x - agent.pos.x, target.y - agent.pos.y) > 1) {
+      agent.path = polyline(this.walkPath(agent.pos, target));
+      agent.state = 'walk';
+      agent.t = 0;
+      agent.target = step.staff;
+    } else {
+      this.startWork(agent);
+    }
+  }
+
+  startWork(agent) {
+    const s = agent.step;
+    agent.state = 'work';
+    agent.t = 0;
+    agent.dur = s.t[0] + this.rng() * (s.t[1] - s.t[0]);
+    agent.at = s.staff;
+    this.nodes[s.staff].busy++;
+    this.stats.screens += s.screens ?? 1;
+  }
+
+  finishWork(agent, now) {
+    const item = agent.job, s = agent.step;
+    this.nodes[s.staff].busy--;
+    item.i++;
+    const nxt = this.resolve(item);
+    if (nxt && nxt.staff) return this.agentDo(agent, item, nxt);
+    // 人の手順が終わった。担当者は机に戻り、情報は次へ進む
+    agent.job = null;
+    agent.step = null;
+    item.agent = null;
+    if (item.color !== item.base) item.color = item.base;
+    this.next(item, now);
+    if (Math.hypot(agent.seat.x - agent.pos.x, agent.seat.y - agent.pos.y) > 1) {
+      agent.path = polyline(this.walkPath(agent.pos, agent.seat));
+      agent.state = 'return';
+      agent.t = 0;
+    } else {
+      agent.state = 'idle';
+    }
+  }
+
+  complete(item, node) {
+    this.stats.done++;
+    emitEvent(this.cfg.id, 'complete', item.flow);
+    const ring = svgEl('circle', { cx: item.pos.x, cy: item.pos.y, r: 6, fill: 'none', stroke: GREEN, 'stroke-width': 2 }, this.partSvg);
+    this.bursts.push({ el: ring, t: 0 });
+    node.el.classList.add('pulse');
+    clearTimeout(node.pulseTimer);
+    node.pulseTimer = setTimeout(() => node.el.classList.remove('pulse'), 260);
+    item.g.remove();
+    item.state = { phase: 'gone' };
+  }
+
+  popup(node, text, tone) {
+    if (!text) return;
+    const c = node.cfg;
+    let p = this.popups.find(x => x.node === node);
+    if (!p) {
+      const el = document.createElement('div');
+      el.className = `popup ${tone}`;
+      el.style.left = `${Math.min(this.cfg.width - 100, Math.max(100, c.x))}px`;
+      el.style.top = `${c.y + c.h / 2 + 6}px`;
+      this.el.appendChild(el);
+      p = { node, el };
+      this.popups.push(p);
+    }
+    p.el.textContent = text;
+    p.t = 0;
+  }
+
+  flash(node) {
+    node.el.classList.add('flash');
+    clearTimeout(node.flashTimer);
+    node.flashTimer = setTimeout(() => node.el.classList.remove('flash'), 420);
+  }
+
+  update(dt, now) {
+    // 手の空いた担当者が、未処理の古いものから受け取る
+    for (const a of this.agents) {
+      if (a.state === 'idle' && this.inbox.length) {
+        const item = this.inbox.shift();
+        this.agentDo(a, item, item.steps[item.i]);
+      }
+    }
+    // 担当者の動き（歩く・作業する）と工数
+    for (const a of this.agents) {
+      if (a.state === 'walk' || a.state === 'return') {
+        a.t += dt * (this.cfg.walkSpeed || 520) / Math.max(1, a.path.total);
+        a.pos = pointAt(a.path, a.t);
+        this.stats.walk += dt;
+        a.busyTime += dt;
+        if (a.t >= 1) {
+          this.addWear(a.path.pts);
+          if (a.state === 'return') { a.state = 'idle'; a.pos = { ...a.seat }; }
+          else this.startWork(a);
+        }
+      } else if (a.state === 'work') {
+        const flow = a.job.flow;
+        a.t += dt / a.dur;
+        this.stats.work[flow] = (this.stats.work[flow] || 0) + dt;
+        a.busyTime += dt;
+        if (a.t >= 1) this.finishWork(a, now);
+      }
+      // 0.1 秒ごとに、その時に何をしていたかを記録（タイムライン用）
+      a.sampleAcc += dt;
+      while (a.sampleAcc >= 0.1) {
+        a.sampleAcc -= 0.1;
+        a.samples.push(a.state === 'work' && a.job ? a.job.flow : (a.state === 'walk' || a.state === 'return') ? 'walk' : null);
+      }
+    }
+    // システムの処理
+    for (const node of Object.values(this.nodes)) {
+      const c = node.cfg;
+      if (!c.cap) continue;
+      while (node.working.length < c.cap && node.queue.length) {
+        const item = node.queue.shift();
+        const s = item.steps[item.i];
+        item.state = { phase: 'sys', node, t: 0, dur: s.t[0] + this.rng() * (s.t[1] - s.t[0]) };
+        node.working.push(item);
+        for (const id of s.chips || []) this.lightChip(id, now + 0.5);
+      }
+      for (const item of [...node.working]) {
+        item.state.t += dt / item.state.dur;
+        if (item.state.t >= 1) {
+          node.working.splice(node.working.indexOf(item), 1);
+          item.i++;
+          this.next(item, now);
+        }
+      }
+    }
+    // 線の上の移動
+    for (const item of this.items) {
+      const st = item.state;
+      if (st.phase !== 'fly') continue;
+      st.t += dt / st.edge.travel;
+      if (st.t >= 1) {
+        st.edge.carrying--;
+        item.i++;
+        this.next(item, now);
+      }
+    }
+    this.items = this.items.filter(i => i.state.phase !== 'gone');
+    for (const b of this.bursts) b.t += dt / 0.6;
+    this.bursts = this.bursts.filter(b => (b.t < 1) || (b.el.remove(), false));
+    for (const p of this.popups) p.t += dt / 2.2;
+    this.popups = this.popups.filter(p => (p.t < 1) || (p.el.remove(), false));
+  }
+
+  // 歩いた道を薄く重ねて残す（往復が多い道ほど濃くなる）
+  addWear(pts) {
+    if (this.cfg.wear === false) return;
+    svgEl('polyline', { points: pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '), class: 'wear' }, this.wearG);
+    while (this.wearG.childNodes.length > 500) this.wearG.firstChild.remove();
+  }
+
+  render(now) {
+    for (const e of Object.values(this.edges)) e.path.classList.toggle('active', e.carrying > 0);
+    for (const node of Object.values(this.nodes)) {
+      const c = node.cfg;
+      node.el.classList.toggle('busy', node.busy > 0 || node.working.length > 0);
+      const n = node.chipEls.length;
+      if (n) {
+        node.chipEls.forEach((el, i) => {
+          let lit;
+          if (c.kind === 'ai') lit = node.working.some(it => Math.min(n - 1, Math.floor(it.state.t * n)) === i);
+          else if (node.hasChipIds) lit = (node.chipLit[i] || 0) > now;
+          else lit = this.agents.some(a => a.state === 'work' && a.at === c.id && Math.min(n - 1, Math.floor(a.t * n)) === i);
+          el.classList.toggle('lit', lit);
+        });
+      }
+      node.working.forEach(item => {
+        const left = c.x - c.w / 2 + 14, right = c.x + c.w / 2 - 14;
+        item.pos = c.kind === 'ai'
+          ? { x: left + (right - left) * Math.min(1, item.state.t), y: c.y + c.h / 2 - 7 }
+          : { x: c.x, y: c.y + c.h / 2 - 7 };
+      });
+      node.queue.forEach(item => { item.pos = { x: c.x, y: c.y - c.h / 2 - 6 }; });
+    }
+    const desk = this.desk;
+    if (desk) {
+      desk.statEl.textContent = this.inbox.length ? `未処理 ${this.inbox.length} 件` : '';
+      // 未処理は机の左側に積む
+      this.inbox.forEach((item, idx) => {
+        const cols = 7, row = Math.floor(idx / cols), col = idx % cols;
+        item.pos = { x: desk.cfg.x - desk.cfg.w / 2 + 14 + col * 9, y: desk.cfg.y - 1 + row * 9 };
+        item.hidden = row >= 3;
+      });
+    }
+    const circ = 2 * Math.PI * 15;
+    for (const a of this.agents) {
+      if (a.job) { a.job.pos = { x: a.pos.x + 12, y: a.pos.y - 12 }; a.job.hidden = false; }
+      a.g.setAttribute('transform', `translate(${a.pos.x.toFixed(1)},${a.pos.y.toFixed(1)})`);
+      a.g.classList.toggle('idle', a.state === 'idle');
+      a.ring.setAttribute('stroke-dasharray', a.state === 'work' ? `${(Math.min(1, a.t) * circ).toFixed(1)} ${circ}` : `0 ${circ}`);
+      if (a.state === 'work') {
+        a.bubble.style.display = '';
+        a.bubble.className = 'bubble';
+        a.bubble.textContent = a.step.label || '';
+      } else if (a.state === 'walk') {
+        a.bubble.style.display = '';
+        a.bubble.className = 'bubble walk';
+        a.bubble.textContent = `${this.nodes[a.target].cfg.label} へ`;
+      } else {
+        a.bubble.style.display = 'none';
+      }
+      a.bubble.style.left = `${a.pos.x}px`;
+      a.bubble.style.top = `${a.pos.y - 18}px`;
+    }
+    for (const item of this.items) {
+      const st = item.state;
+      if (st.phase === 'fly') {
+        const p = st.edge.path.getPointAtLength(Math.min(1, st.t) * st.edge.len);
+        item.pos = { x: p.x, y: p.y };
+      }
+      this.drawItem(item);
+    }
+    for (const b of this.bursts) {
+      b.el.setAttribute('r', 6 + b.t * 22);
+      b.el.setAttribute('stroke-opacity', 1 - b.t);
+    }
+    for (const p of this.popups) p.el.style.opacity = p.t < 0.08 ? p.t / 0.08 : p.t > 0.8 ? (1 - p.t) / 0.2 : 1;
+    this.updateMetrics(now);
+  }
+
+  drawItem(item) {
+    const st = item.state;
+    const small = st.phase === 'inbox' || (st.phase === 'sys' && st.wait);
+    item.g.style.display = item.hidden && st.phase === 'inbox' ? 'none' : '';
+    item.head.setAttribute('cx', item.pos.x);
+    item.head.setAttribute('cy', item.pos.y);
+    item.head.setAttribute('r', small ? 3.1 : 4.4);
+    item.head.setAttribute('fill', item.color);
+    if (st.phase === 'fly') {
+      item.hist.push({ ...item.pos });
+      if (item.hist.length > TRAIL_LENGTH) item.hist.shift();
+    } else {
+      item.hist = [];
+    }
+    item.trail.setAttribute('stroke', item.color);
+    item.trail.setAttribute('d', item.hist.length > 1 ? 'M' + item.hist.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L') : '');
+    if (item.tag) {
+      const show = st.phase === 'fly' && !st.edge.cfg.kind;
+      item.tag.style.display = show ? '' : 'none';
+      item.tag.setAttribute('x', item.pos.x + 9);
+      item.tag.setAttribute('y', item.pos.y - 8);
+      item.tag.setAttribute('fill', item.color);
+    }
+  }
+
+  workTotal() {
+    return Object.values(this.stats.work).reduce((a, b) => a + b, 0);
+  }
+  effortTotal() {
+    return this.workTotal() + this.stats.walk;
+  }
+
+  updateMetrics(now) {
+    const work = this.workTotal();
+    const total = work + this.stats.walk;
+    this.metricEls.done.textContent = `${this.stats.done} 件`;
+    this.metricEls.queue.textContent = `${this.inbox.length} 件`;
+    this.metricEls.screens.textContent = `${this.stats.screens} 回`;
+    this.metricEls.effort.textContent = `${total.toFixed(0)} 秒`;
+    if (!this.effEls) return;
+    this.effEls.total.textContent = `${total.toFixed(1)} 秒分`;
+    this.effEls.split.textContent = `作業 ${work.toFixed(1)} 秒・行き来 ${this.stats.walk.toFixed(1)} 秒`;
+    this.effEls.per.textContent = this.stats.done ? `${(total / this.stats.done).toFixed(2)} 秒` : '-';
+    this.agents.forEach((a, i) => { this.utilEls[i].textContent = `${now > 0 ? Math.round(a.busyTime / now * 100) : 0}%`; });
+  }
+
+  // 工数のタイムラインと内訳（内訳の長さは、列の中で大きい方に合わせる）
+  drawEffort(maxTotal) {
+    if (!this.effEls) return;
+    const scaleSec = Math.max(EFFORT.minSeconds, simTime);
+    this.canvases.forEach((cv, i) => {
+      const a = this.agents[i];
+      const dpr = 2, w = cv.clientWidth, h = cv.clientHeight;
+      if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const px = w / (scaleSec / 0.1);
+      a.samples.forEach((k, j) => {
+        if (!k) return;
+        ctx.fillStyle = k === 'walk' ? WALK_COLOR : FLOW[k].color;
+        ctx.fillRect(j * px, 0, Math.ceil(px) + 0.5, h);
+      });
+    });
+    const total = this.effortTotal();
+    this.effEls.bar.style.width = maxTotal > 0 ? `${(total / maxTotal * 100).toFixed(1)}%` : '0';
+    for (const [key, el] of Object.entries(this.barSegs)) {
+      const v = key === 'walk' ? this.stats.walk : (this.stats.work[key] || 0);
+      el.style.width = total > 0 ? `${(v / total * 100).toFixed(2)}%` : '0';
+    }
+    this.effEls.ratio.textContent = maxTotal > 0 ? `${Math.round(total / maxTotal * 100)}%` : '';
+  }
+}
+
+// ===== 見出し・凡例 =====
+function buildHeader() {
+  document.title = SCENARIO.pageTitle || SCENARIO.title || '';
+  document.getElementById('title').textContent = SCENARIO.title || '';
+  document.getElementById('note').textContent = SCENARIO.note || '';
+  const legend = document.getElementById('legend');
+  for (const l of SCENARIO.legend || []) {
+    const span = document.createElement('span');
+    const i = document.createElement('i');
+    if (l.who) i.className = 'who';
+    else { i.style.background = l.color; i.style.boxShadow = `0 0 8px ${l.color}`; }
+    span.append(i, document.createTextNode(l.text));
+    legend.appendChild(span);
+  }
+}
+
+// ===== 行と区切り線 =====
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  ROWS.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = `row${i % 2 ? '' : ' alt'}${i === ROWS.length - 1 ? ' last' : ''}`;
+    Object.assign(row.style, { top: `${GRID.top + i * GRID.rowH}px`, height: `${GRID.rowH}px` });
+    row.style.setProperty('--row', r.color || '#8b949e');
+    row.innerHTML = `<div class="row-label"><b>${escapeHtml(r.label)}</b><span>${escapeHtml(r.sub || '')}</span></div>`;
+    grid.appendChild(row);
+  });
+  if (EFFORT) {
+    const eff = document.createElement('div');
+    eff.className = 'row';
+    const top = GRID.top + ROWS.length * GRID.rowH + 8;
+    Object.assign(eff.style, { top: `${top}px`, height: `${STAGE.height - FOOTER_H - top}px`, borderTop: 'none' });
+    eff.style.setProperty('--row', '#fbbf24');
+    eff.innerHTML = `<div class="row-label" style="border:none"><b>${escapeHtml(EFFORT.label)}</b><span>${escapeHtml(EFFORT.sub)}</span></div>`;
+    grid.appendChild(eff);
+  }
+  const list = SCENARIO.cols;
+  for (let i = 0; i < list.length - 1; i++) {
+    const a = list[i], b = list[i + 1];
+    const div = document.createElement('div');
+    div.className = 'divider';
+    Object.assign(div.style, { left: `${(a.left + a.width + b.left) / 2}px`, top: `${GRID.top - 52}px`, height: `${ROWS.length * GRID.rowH + 52}px` });
+    grid.appendChild(div);
+  }
+}
+
+// ===== 出来事と字幕 =====
+const EVENTS = [];
+function emitEvent(col, type, flow) { EVENTS.push({ col, type, flow }); }
+
+const CAPTION = { el: document.getElementById('caption'), queue: [], said: new Set(), shownAt: -99, live: null, key: null };
+const CAPTION_HOLD = SCENARIO.captionHold ?? 3.8;
+const CAPTION_RULES = SCENARIO.captions || [];
+
+function say(key, text) {
+  if (CAPTION.said.has(key)) return;
+  CAPTION.said.add(key);
+  CAPTION.queue.push({ key, text });
+}
+
+// 字幕の文（関数）に渡す情報。col('asis') で列の数値が取れる
+function captionCtx() {
+  return {
+    time: simTime,
+    col: id => {
+      const c = colById[id];
+      if (!c) return null;
+      return { effort: c.effortTotal(), work: c.workTotal(), walk: c.stats.walk, done: c.stats.done, screens: c.stats.screens, inbox: c.inbox.length,
+        workOf: flow => c.stats.work[flow] || 0 };
+    },
+  };
+}
+
+function updateCaption() {
+  const events = EVENTS.splice(0);
+  for (const r of CAPTION_RULES) {
+    let hit = false;
+    if (r.at !== undefined) hit = simTime >= r.at;
+    else if (r.on) hit = events.some(e => e.col === r.on.col && e.type === r.on.type && (r.on.flow === undefined || e.flow === r.on.flow));
+    else if (r.inbox) hit = (colById[r.inbox.col]?.inbox.length || 0) >= r.inbox.min;
+    if (hit) say(r.key, r.text);
+  }
+  if (CAPTION.queue.length && simTime - CAPTION.shownAt >= CAPTION_HOLD) {
+    const { key, text } = CAPTION.queue.shift();
+    CAPTION.key = key;
+    CAPTION.live = typeof text === 'function' ? () => text(captionCtx()) : null;
+    CAPTION.el.textContent = CAPTION.live ? CAPTION.live() : text;
+    CAPTION.shownAt = simTime;
+    CAPTION.el.classList.remove('fade');
+    void CAPTION.el.offsetWidth;
+    CAPTION.el.classList.add('fade');
+  } else if (CAPTION.live) {
+    CAPTION.el.textContent = CAPTION.live();
+  }
+}
+
+function resetCaption() {
+  CAPTION.queue = []; CAPTION.said.clear(); CAPTION.shownAt = -99; CAPTION.live = null; CAPTION.key = null; CAPTION.el.textContent = '';
+  EVENTS.length = 0;
+}
+
+// ===== 再生の制御 =====
+buildHeader();
+buildGrid();
+const colsRoot = document.getElementById('cols');
+const cols = SCENARIO.cols.map((cfg, i) => new Column(cfg, i, colsRoot));
+const colById = Object.fromEntries(cols.map(c => [c.cfg.id, c]));
+const params = new URLSearchParams(location.search);
+let playing = params.get('autoplay') !== '0';
+let speed = Number(params.get('speed') || 1);
+let simTime = 0, last = null;
+let nextArrival = {};
+
+function resetArrivals() { nextArrival = Object.fromEntries(FLOWS.map(f => [f.id, f.offset || 0])); }
+
+function advance(dt) {
+  simTime += dt;
+  for (const f of FLOWS) {
+    while (simTime >= nextArrival[f.id]) {
+      cols.forEach(c => c.spawn(f, nextArrival[f.id]));
+      nextArrival[f.id] += f.every;
+    }
+  }
+  cols.forEach(c => c.update(dt, simTime));
+  updateCaption();
+}
+
+function renderAll() {
+  cols.forEach(c => c.render(simTime));
+  const maxTotal = Math.max(...cols.map(c => c.effortTotal()));
+  cols.forEach(c => c.drawEffort(maxTotal));
+}
+
+function step(ts) {
+  if (last === null) last = ts;
+  const dtReal = Math.min(0.05, (ts - last) / 1000);
+  last = ts;
+  if (playing) advance(dtReal * speed);
+  renderAll();
+  requestAnimationFrame(step);
+}
+
+function setPlaying(v) {
+  playing = v;
+  document.getElementById('btn-play').textContent = playing ? '一時停止' : '再生';
+}
+
+function reset() {
+  simTime = 0;
+  resetArrivals();
+  cols.forEach(c => c.reset());
+  resetCaption();
+}
+
+document.getElementById('btn-play').addEventListener('click', () => setPlaying(!playing));
+document.getElementById('btn-reset').addEventListener('click', reset);
+document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+  speed = Number(b.dataset.speed);
+  document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', Number(x.dataset.speed) === speed));
+window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); } });
+
+function fit() {
+  const s = Math.min(window.innerWidth / STAGE.width, window.innerHeight / STAGE.height);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fit);
+fit();
+resetArrivals();
+setPlaying(playing);
+// 検証・録画用。?capture=1 で開くと自動では進まず、window.__frame(秒) で 1 コマずつ進む
+window.__state = () => ({
+  time: simTime,
+  caption: CAPTION.el.textContent,
+  captionKey: CAPTION.key,
+  cols: cols.map(c => ({ id: c.cfg.id, done: c.stats.done, inbox: c.inbox.length, screens: c.stats.screens,
+    effort: Number(c.effortTotal().toFixed(1)), walk: Number(c.stats.walk.toFixed(1)), items: c.items.length })),
+});
+if (params.get('capture') === '1') {
+  window.__frame = dt => { advance(dt * speed); renderAll(); };
+} else {
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
