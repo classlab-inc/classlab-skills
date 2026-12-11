@@ -1,0 +1,354 @@
+[
+ {
+  "no": 1,
+  "slug": "01-cover",
+  "layout": "cover",
+  "name": "表紙",
+  "desc": "一文 → 題名 → 資料名",
+  "use": "はじまり"
+ },
+ {
+  "no": 2,
+  "slug": "02-agenda",
+  "layout": "agenda",
+  "name": "目次",
+  "desc": "番号＋項目",
+  "use": "はじまり"
+ },
+ {
+  "no": 3,
+  "slug": "03-section",
+  "layout": "section",
+  "name": "章扉",
+  "desc": "番号 → 章の見出し",
+  "use": "区切り"
+ },
+ {
+  "no": 4,
+  "slug": "04-statement",
+  "layout": "statement",
+  "name": "大きな一言",
+  "desc": "画面いっぱいの一言",
+  "use": "一番言いたいこと"
+ },
+ {
+  "no": 5,
+  "slug": "05-closing",
+  "layout": "closing",
+  "name": "締め",
+  "desc": "見出し → 一文 → 連絡先",
+  "use": "おわり"
+ },
+ {
+  "no": 6,
+  "slug": "06-problem",
+  "layout": "problem",
+  "name": "課題",
+  "desc": "課題のカード 2〜4 枚",
+  "use": "相手の困りごと"
+ },
+ {
+  "no": 7,
+  "slug": "07-checklist",
+  "layout": "checklist",
+  "name": "チェックリスト",
+  "desc": "チェック項目 2〜6 個",
+  "use": "相手の困りごと"
+ },
+ {
+  "no": 8,
+  "slug": "08-message",
+  "layout": "message",
+  "name": "解決の宣言（写真右）",
+  "desc": "見出しと本文＋右に絵",
+  "use": "解決の宣言"
+ },
+ {
+  "no": 9,
+  "slug": "09-message-side-left",
+  "layout": "message",
+  "name": "解決の宣言（写真左）",
+  "desc": "左に絵＋見出しと本文",
+  "use": "解決の宣言"
+ },
+ {
+  "no": 10,
+  "slug": "10-quote",
+  "layout": "quote",
+  "name": "お客様の声",
+  "desc": "大きな引用",
+  "use": "解決の宣言"
+ },
+ {
+  "no": 11,
+  "slug": "11-cards",
+  "layout": "cards",
+  "name": "カード（横並び）",
+  "desc": "カード 2〜4 枚を横に",
+  "use": "特長・機能"
+ },
+ {
+  "no": 12,
+  "slug": "12-cards-variant-grid",
+  "layout": "cards",
+  "name": "カード（2×2）",
+  "desc": "カード 4 枚を 2×2 に",
+  "use": "特長・機能"
+ },
+ {
+  "no": 13,
+  "slug": "13-cards-variant-list",
+  "layout": "cards",
+  "name": "カード（縦並び）",
+  "desc": "左に見出し＋右に縦並び",
+  "use": "特長・機能"
+ },
+ {
+  "no": 14,
+  "slug": "14-bento",
+  "layout": "bento",
+  "name": "ベントーグリッド",
+  "desc": "大きなタイル＋小さなタイル",
+  "use": "特長・機能"
+ },
+ {
+  "no": 15,
+  "slug": "15-gallery",
+  "layout": "gallery",
+  "name": "活用シーン",
+  "desc": "場面の絵 2〜4 枚",
+  "use": "特長・機能"
+ },
+ {
+  "no": 16,
+  "slug": "16-hub",
+  "layout": "hub",
+  "name": "構成図",
+  "desc": "入口 → 中心 → つながる先",
+  "use": "仕組み"
+ },
+ {
+  "no": 17,
+  "slug": "17-flow",
+  "layout": "flow",
+  "name": "業務の流れ図",
+  "desc": "工程を横一列＋担う範囲",
+  "use": "仕組み"
+ },
+ {
+  "no": 18,
+  "slug": "18-cycle",
+  "layout": "cycle",
+  "name": "循環図",
+  "desc": "段階を円周に並べて循環",
+  "use": "仕組み"
+ },
+ {
+  "no": 19,
+  "slug": "19-venn",
+  "layout": "venn",
+  "name": "ベン図",
+  "desc": "2〜3 個の円の重なり",
+  "use": "仕組み"
+ },
+ {
+  "no": 20,
+  "slug": "20-pyramid",
+  "layout": "pyramid",
+  "name": "ピラミッド",
+  "desc": "上ほど濃い段",
+  "use": "仕組み"
+ },
+ {
+  "no": 21,
+  "slug": "21-matrix",
+  "layout": "matrix",
+  "name": "2×2 のマトリクス",
+  "desc": "2 軸で位置づける",
+  "use": "仕組み・比較"
+ },
+ {
+  "no": 22,
+  "slug": "22-chart",
+  "layout": "chart",
+  "name": "棒グラフ＋数字",
+  "desc": "棒グラフ＋要点の数字",
+  "use": "効果"
+ },
+ {
+  "no": 23,
+  "slug": "23-numbers",
+  "layout": "numbers",
+  "name": "数字のカード",
+  "desc": "大きな数字 2〜4 個",
+  "use": "効果"
+ },
+ {
+  "no": 24,
+  "slug": "24-numbers-variant-hero",
+  "layout": "numbers",
+  "name": "大きな数字",
+  "desc": "1 つ目の数字を画面いっぱいに",
+  "use": "効果"
+ },
+ {
+  "no": 25,
+  "slug": "25-funnel",
+  "layout": "funnel",
+  "name": "ファネル",
+  "desc": "上から細くなる段",
+  "use": "効果"
+ },
+ {
+  "no": 26,
+  "slug": "26-table",
+  "layout": "table",
+  "name": "比較表",
+  "desc": "○△✕ の比較",
+  "use": "比較"
+ },
+ {
+  "no": 27,
+  "slug": "27-compare",
+  "layout": "compare",
+  "name": "Before & After",
+  "desc": "これまで → 導入後",
+  "use": "比較"
+ },
+ {
+  "no": 28,
+  "slug": "28-case",
+  "layout": "case",
+  "name": "導入事例",
+  "desc": "会社・声・成果",
+  "use": "効果"
+ },
+ {
+  "no": 29,
+  "slug": "29-steps",
+  "layout": "steps",
+  "name": "導入の流れ（縦）",
+  "desc": "右に縦の段階",
+  "use": "進め方"
+ },
+ {
+  "no": 30,
+  "slug": "30-steps-variant-horizontal",
+  "layout": "steps",
+  "name": "導入の流れ（横）",
+  "desc": "横一列の段階",
+  "use": "進め方"
+ },
+ {
+  "no": 31,
+  "slug": "31-timeline",
+  "layout": "timeline",
+  "name": "日程表",
+  "desc": "期間ごとの横棒",
+  "use": "進め方"
+ },
+ {
+  "no": 32,
+  "slug": "32-roadmap",
+  "layout": "roadmap",
+  "name": "ロードマップ",
+  "desc": "左下から右上へ上がる段階",
+  "use": "進め方"
+ },
+ {
+  "no": 33,
+  "slug": "33-team",
+  "layout": "team",
+  "name": "体制図",
+  "desc": "上に窓口＋下にメンバー",
+  "use": "進め方"
+ },
+ {
+  "no": 34,
+  "slug": "34-faq",
+  "layout": "faq",
+  "name": "よくある質問",
+  "desc": "Q と A を 2〜4 組",
+  "use": "進め方"
+ },
+ {
+  "no": 35,
+  "slug": "35-pricing",
+  "layout": "pricing",
+  "name": "料金",
+  "desc": "プランを 2〜3 列",
+  "use": "進め方"
+ },
+ {
+  "no": 36,
+  "slug": "36-twocol",
+  "layout": "twocol",
+  "name": "2 段組み",
+  "desc": "本文＋事実の表",
+  "use": "会社・サービスの概要"
+ },
+ {
+  "no": 37,
+  "slug": "37-arch",
+  "layout": "arch",
+  "name": "構成図（技術）",
+  "desc": "箱を列に並べ、矢印を指定どおりにつなぐ。下にデータベース",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 38,
+  "slug": "38-flowchart",
+  "layout": "flowchart",
+  "name": "フローチャート",
+  "desc": "縦の流れ＋判定のひし形＋戻りのループ＋出口",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 39,
+  "slug": "39-state",
+  "layout": "state",
+  "name": "状態遷移図",
+  "desc": "状態の箱と遷移の矢印。往復は上下の弧",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 40,
+  "slug": "40-gantt",
+  "layout": "gantt",
+  "name": "時間軸",
+  "desc": "目盛りを基準に棒の端を置く。✕印と停止の帯",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 41,
+  "slug": "41-tree",
+  "layout": "tree",
+  "name": "論理ツリー",
+  "desc": "結論 → 理由と根拠",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 42,
+  "slug": "42-delta",
+  "layout": "delta",
+  "name": "いま → 変えた後",
+  "desc": "行ごとに いま → 変えた後。変えないものも示す",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 43,
+  "slug": "43-contrast",
+  "layout": "contrast",
+  "name": "2 つの流れ",
+  "desc": "左右に縦の流れ図を並べて違いを見せる",
+  "use": "技術資料の図"
+ },
+ {
+  "no": 44,
+  "slug": "44-options",
+  "layout": "options",
+  "name": "案の比較",
+  "desc": "案ごとに小さな構成図と評価",
+  "use": "技術資料の図"
+ }
+]

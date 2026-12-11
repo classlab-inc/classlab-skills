@@ -1,0 +1,12 @@
+{
+  "name": "ClassLab.",
+  "company": "株式会社ClassLab.",
+  "description": "ClassLab. のロゴだけを重ねるブランド。ロゴは会社サイト（classlab.co.jp）の公式 SVG（logo/source/）を高さ 400px の透過 PNG にしたもの。ClassLab. の資料を作るときだけ brand: \"classlab\" で使う",
+  "logos": {
+    "classlab": {
+      "color": "logo/classlab-horizontal-color.png",
+      "black": "logo/classlab-horizontal-black.png",
+      "white": "logo/classlab-horizontal-white.png"
+    }
+  }
+}

@@ -3,3 +3,5 @@
 !.env.example
 node_modules/
 .DS_Store
+# ANACHRO のロゴ・宣伝画像は公開しない（ClassLab. のロゴだけ可。2026-12-11）
+skills/ai-slide-gen/brands/anachro/

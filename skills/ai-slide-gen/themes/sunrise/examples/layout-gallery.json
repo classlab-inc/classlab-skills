@@ -1,0 +1,102 @@
+{
+  "theme": "sunrise",
+  "title": "ANACHRO レイアウトパターン集（追加の型とバリエーション）",
+  "author": "ANACHRO",
+  "note": "パターン集の見本。中身は例。数値は〇〇で空けてある。",
+  "slides": [
+    { "layout": "statement", "heading": ["入力は、もう", "人の仕事じゃない。"], "mark": "人の仕事じゃない", "sub": "ANACHROが変える、これからの働き方" },
+    { "layout": "message", "side": "left", "heading": ["お客様と話す時間を、", "取り戻す。"], "body": ["書類の入力と転記は ANACHRO に任せて、", "担当者は提案と対応に集中できます。"] },
+    { "layout": "cards", "variant": "grid", "heading": "ANACHROの4つの機能",
+      "cards": [
+        { "icon": "書類と虫眼鏡", "title": "書類の読み取り", "desc": ["FAX・紙・PDFを", "自動でデータ化"] },
+        { "icon": "矢印でつながる 2 つの画面", "title": "転記の自動化", "desc": ["複数のシステムへ", "一度で登録"] },
+        { "icon": "受話器と吹き出し", "title": "電話の一次対応", "desc": ["よくある問い合わせに", "AIが応答"] },
+        { "icon": "棒グラフの画面", "title": "進み具合の見える化", "desc": ["案件の状況を", "画面ですぐ確認"] }
+      ] },
+    { "layout": "cards", "variant": "list", "heading": "導入しやすい3つの理由",
+      "cards": [
+        { "icon": "パズルのピース", "title": "今のシステムのまま", "desc": ["入れ替えずに連携します"] },
+        { "icon": "小さな芽", "title": "小さく始められる", "desc": ["一部の業務から試せます"] },
+        { "icon": "握手", "title": "専任チームが伴走", "desc": ["設計から定着まで支援します"] }
+      ] },
+    { "layout": "steps", "variant": "horizontal", "heading": "導入までの流れ",
+      "steps": [
+        { "title": "ヒアリング", "desc": ["今の業務を伺う"] },
+        { "title": "設計", "desc": ["効果を試算"] },
+        { "title": "試験導入", "desc": ["一部で確認"] },
+        { "title": "本格導入", "desc": ["定着を支援"] }
+      ], "lastLabel": "START" },
+    { "layout": "numbers", "variant": "hero", "heading": "入力の時間が、ここまで減る。", "tag": "目標値",
+      "kpis": [
+        { "title": "入力作業の削減", "value": "〇〇%", "tone": "accent", "note": "ヒアリングの後に試算" },
+        { "title": "転記ミス", "value": "〇件", "note": "二重入力をなくした場合" },
+        { "title": "登録までの時間", "value": "〇〇分", "note": "申込から登録まで" }
+      ] },
+    { "layout": "matrix", "heading": ["自動化の範囲と、", "導入の手軽さ。"],
+      "xAxis": { "low": "導入が大変", "high": "導入が手軽" }, "yAxis": { "low": "一部の作業だけ", "high": "業務全体" },
+      "items": [
+        { "label": "ANACHRO", "quadrant": "tr", "highlight": true },
+        { "label": "基幹システムの刷新", "quadrant": "tl" },
+        { "label": "一般的なOCR", "quadrant": "br" },
+        { "label": "手作業", "quadrant": "bl" }
+      ] },
+    { "layout": "cycle", "heading": ["使うほど、", "賢くなる。"], "lead": ["確認した結果を学習し、", "読み取りの精度が上がります。"], "center": "ANACHRO",
+      "steps": [
+        { "label": "読み取り", "icon": "書類と虫眼鏡" },
+        { "label": "確認", "icon": "チェック印" },
+        { "label": "登録", "icon": "データベース" },
+        { "label": "学習", "icon": "電球" }
+      ] },
+    { "layout": "pyramid", "heading": "人とAIの役割分担。",
+      "levels": [
+        { "label": "提案", "desc": "人が担う" },
+        { "label": "判断", "desc": "AIが材料をそろえる" },
+        { "label": "入力・転記", "desc": "ANACHROが自動化" }
+      ] },
+    { "layout": "funnel", "heading": "問い合わせを、取りこぼさない。", "tag": "例",
+      "stages": [
+        { "label": "問い合わせ", "value": "〇〇件" },
+        { "label": "内見の予約", "value": "〇〇件" },
+        { "label": "入居申込", "value": "〇〇件" },
+        { "label": "契約", "value": "〇〇件" }
+      ] },
+    { "layout": "venn", "heading": ["3つが重なる場所に、", "ANACHROがある。"], "circles": ["現場の業務", "AIの技術", "不動産の知識"], "center": "ANACHRO" },
+    { "layout": "quote", "quote": ["入力に追われる毎日が、", "お客様への提案を考える", "時間に変わりました。"], "person": "賃貸管理会社 〇〇社 業務部" },
+    { "layout": "faq", "heading": "よくあるご質問",
+      "items": [
+        { "q": "今のシステムのままで使えますか？", "a": "はい。今のシステムに合わせて連携します。" },
+        { "q": "手書きの書類も読み取れますか？", "a": "読み取れます。迷う箇所は人が確認します。" },
+        { "q": "どれくらいで使い始められますか？", "a": "試験導入は最短〇〇週間です。" }
+      ] },
+    { "layout": "team", "heading": "専任チームが、伴走します。", "top": { "title": "ANACHRO 導入チーム", "desc": "窓口は 1 つ" },
+      "members": [
+        { "title": "業務設計", "desc": "業務を整理", "icon": "フローチャート" },
+        { "title": "システム連携", "desc": "連携を構築", "icon": "歯車" },
+        { "title": "定着支援", "desc": "使い方を支援", "icon": "人と吹き出し" }
+      ] },
+    { "layout": "checklist", "heading": "こんな業務はありませんか？",
+      "items": ["FAXを見て手で入力している", "同じ内容を何度も入力している", "電話の確認で手が止まる", "紙の書類を探す時間が長い"] },
+    { "layout": "roadmap", "heading": "書類から、業務全体の自動化へ。", "current": 1,
+      "phases": [
+        { "label": "書類", "items": ["FAX・紙の読み取り"] },
+        { "label": "転記", "items": ["システム連携"] },
+        { "label": "対応", "items": ["電話・メール"] }
+      ] },
+    { "layout": "bento", "heading": "ひとつで、ここまで。",
+      "tiles": [
+        { "title": "書類の読み取り", "desc": ["FAX・紙・PDF・手書き"] },
+        { "title": "転記の自動化", "icon": "矢印でつながる画面" },
+        { "title": "電話の一次対応", "icon": "受話器" },
+        { "title": "進み具合の見える化", "icon": "棒グラフ" }
+      ] },
+    { "layout": "gallery", "heading": "こんな場面で使われています。",
+      "items": [
+        { "title": "入居申込の受付", "desc": ["FAXの申込書をすぐ登録"], "visual": "明るいオフィスで、担当者が受け取った書類を手に持ちノート PC を見る" },
+        { "title": "管理物件の登録", "desc": ["物件情報をまとめて入力"], "visual": "明るいオフィスで、2 人が並んで大きな画面を見ながら話す" },
+        { "title": "入居者からの問い合わせ", "desc": ["よくある質問にAIが応答"], "visual": "明るいオフィスで、ヘッドセットを付けた担当者が穏やかに笑う" }
+      ] },
+    { "layout": "twocol", "heading": "ANACHROについて",
+      "body": ["ANACHROは、不動産業界に残る", "紙・FAX・電話・手入力の業務を、", "AIとデジタル技術で自動化するサービスです。"],
+      "facts": [{ "label": "対象", "value": "不動産会社" }, { "label": "提供", "value": "株式会社〇〇" }] }
+  ]
+}

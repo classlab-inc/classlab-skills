@@ -1,0 +1,6 @@
+{
+  "name": "",
+  "company": "",
+  "description": "ブランドなし（汎用）。ロゴを重ねず、社名・製品名も入れない。製品名は deck.json の product で指定する",
+  "logos": {}
+}

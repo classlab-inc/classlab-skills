@@ -1,0 +1,1257 @@
+{
+  "title": "tech テーマのパターン集",
+  "theme": "tech",
+  "product": "ANACHRO",
+  "note": "既存の 36 パターン（sunrise と pop の見本の中身）＋技術資料の図の 8 型。数値は図を描くための仮の値。",
+  "gallery": true,
+  "slides": [
+    {
+      "layout": "cover",
+      "lead": "働く時間を、もっと価値あるものへ。",
+      "heading": [
+        "アナログ業務の",
+        "自動化のご提案"
+      ],
+      "meta": "株式会社〇〇 御中 ／ 2026年10月"
+    },
+    {
+      "layout": "agenda",
+      "lead": [
+        "ANACHROが変える業務と、",
+        "導入の進め方をお伝えします。"
+      ],
+      "items": [
+        {
+          "title": "不動産業務の課題",
+          "en": "PROBLEM"
+        },
+        {
+          "title": "ANACHROの仕組み",
+          "en": "SOLUTION"
+        },
+        {
+          "title": "導入の効果",
+          "en": "RESULT"
+        },
+        {
+          "title": "導入の流れ",
+          "en": "PROCESS"
+        }
+      ]
+    },
+    {
+      "layout": "section",
+      "number": "01",
+      "en": "SOLUTION",
+      "heading": "ANACHROの仕組み",
+      "sub": "アナログ業務を、新しい働き方へ"
+    },
+    {
+      "layout": "statement",
+      "heading": [
+        "入力は、もう",
+        "人の仕事じゃない。"
+      ],
+      "mark": "人の仕事じゃない",
+      "sub": "ANACHROが変える、これからの働き方"
+    },
+    {
+      "layout": "closing",
+      "heading": [
+        "時代遅れな業務を、",
+        "新しい働き方へ。"
+      ],
+      "sub": "まずは、今の業務をお聞かせください。",
+      "contact": [
+        "お問い合わせ: 〇〇〇〇",
+        "担当: 〇〇"
+      ]
+    },
+    {
+      "layout": "problem",
+      "heading": "不動産会社の業務は、まだアナログ。",
+      "issues": [
+        {
+          "icon": "FAX 機と書類",
+          "title": "FAXの手入力",
+          "desc": [
+            "届いた申込書を",
+            "1件ずつ入力"
+          ]
+        },
+        {
+          "icon": "矢印でつながる 2 つの画面",
+          "title": "システム間の転記",
+          "desc": [
+            "同じ内容を",
+            "何度も入力"
+          ]
+        },
+        {
+          "icon": "受話器",
+          "title": "電話での確認",
+          "desc": [
+            "状況の確認のたびに",
+            "手が止まる"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "checklist",
+      "heading": "こんな業務はありませんか？",
+      "items": [
+        "FAXを見て手で入力している",
+        "同じ内容を何度も入力している",
+        "電話の確認で手が止まる",
+        "紙の書類を探す時間が長い"
+      ]
+    },
+    {
+      "layout": "message",
+      "heading": [
+        "人にしかできない仕事に、",
+        "時間を使う。"
+      ],
+      "body": [
+        "定型の入力や転記は ANACHRO が自動で処理。",
+        "担当者はお客様への提案に集中できます。"
+      ]
+    },
+    {
+      "layout": "message",
+      "side": "left",
+      "heading": [
+        "お客様と話す時間を、",
+        "取り戻す。"
+      ],
+      "body": [
+        "書類の入力と転記は ANACHRO に任せて、",
+        "担当者は提案と対応に集中できます。"
+      ]
+    },
+    {
+      "layout": "quote",
+      "quote": [
+        "入力に追われる毎日が、",
+        "お客様への提案を考える",
+        "時間に変わりました。"
+      ],
+      "person": "賃貸管理会社 〇〇社 業務部"
+    },
+    {
+      "layout": "cards",
+      "heading": "ANACHROでできること",
+      "cards": [
+        {
+          "icon": "FAX 機と書類",
+          "title": "紙・FAXをデータ化",
+          "desc": [
+            "届いた書類を読み取り、",
+            "システムに自動で登録"
+          ]
+        },
+        {
+          "icon": "矢印でつながる 2 つの画面",
+          "title": "転記を自動化",
+          "desc": [
+            "複数のシステムへの",
+            "二重入力をなくす"
+          ]
+        },
+        {
+          "icon": "受話器と吹き出し",
+          "title": "電話の一次対応",
+          "desc": [
+            "よくある問い合わせに",
+            "AIが24時間対応"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "variant": "grid",
+      "heading": "ANACHROの4つの機能",
+      "cards": [
+        {
+          "icon": "書類と虫眼鏡",
+          "title": "書類の読み取り",
+          "desc": [
+            "FAX・紙・PDFを",
+            "自動でデータ化"
+          ]
+        },
+        {
+          "icon": "矢印でつながる 2 つの画面",
+          "title": "転記の自動化",
+          "desc": [
+            "複数のシステムへ",
+            "一度で登録"
+          ]
+        },
+        {
+          "icon": "受話器と吹き出し",
+          "title": "電話の一次対応",
+          "desc": [
+            "よくある問い合わせに",
+            "AIが応答"
+          ]
+        },
+        {
+          "icon": "棒グラフの画面",
+          "title": "進み具合の見える化",
+          "desc": [
+            "案件の状況を",
+            "画面ですぐ確認"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "variant": "list",
+      "heading": "導入しやすい3つの理由",
+      "cards": [
+        {
+          "icon": "パズルのピース",
+          "title": "今のシステムのまま",
+          "desc": [
+            "入れ替えずに連携します"
+          ]
+        },
+        {
+          "icon": "小さな芽",
+          "title": "小さく始められる",
+          "desc": [
+            "一部の業務から試せます"
+          ]
+        },
+        {
+          "icon": "握手",
+          "title": "専任チームが伴走",
+          "desc": [
+            "設計から定着まで支援します"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "bento",
+      "heading": "ひとつで、ここまで。",
+      "tiles": [
+        {
+          "title": "書類の読み取り",
+          "desc": [
+            "FAX・紙・PDF・手書き"
+          ]
+        },
+        {
+          "title": "転記の自動化",
+          "icon": "矢印でつながる画面"
+        },
+        {
+          "title": "電話の一次対応",
+          "icon": "受話器"
+        },
+        {
+          "title": "進み具合の見える化",
+          "icon": "棒グラフ"
+        }
+      ]
+    },
+    {
+      "layout": "gallery",
+      "heading": "こんな場面で使われています。",
+      "items": [
+        {
+          "title": "入居申込の受付",
+          "desc": [
+            "FAXの申込書をすぐ登録"
+          ]
+        },
+        {
+          "title": "管理物件の登録",
+          "desc": [
+            "物件情報をまとめて入力"
+          ]
+        },
+        {
+          "title": "入居者からの問い合わせ",
+          "desc": [
+            "よくある質問にAIが応答"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "hub",
+      "heading": "バラバラの入口を、ひとつに。",
+      "inputs": [
+        {
+          "label": "FAX",
+          "icon": "FAX 機"
+        },
+        {
+          "label": "電話",
+          "icon": "受話器"
+        },
+        {
+          "label": "紙の書類",
+          "icon": "書類"
+        },
+        {
+          "label": "メール",
+          "icon": "封筒"
+        }
+      ],
+      "center": {
+        "title": "ANACHRO",
+        "sub": "読み取り・判定・登録"
+      },
+      "outputs": [
+        {
+          "label": "基幹システム",
+          "icon": "データベース"
+        },
+        {
+          "label": "物件管理",
+          "icon": "家"
+        },
+        {
+          "label": "顧客管理",
+          "icon": "人のグループ"
+        },
+        {
+          "label": "会計",
+          "icon": "電卓"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "heading": "真ん中の3工程を、自動に。",
+      "steps": [
+        {
+          "label": "申込書の受付",
+          "icon": "書類"
+        },
+        {
+          "label": "読み取り",
+          "icon": "虫眼鏡と書類"
+        },
+        {
+          "label": "内容の確認",
+          "icon": "チェック印の付いた書類"
+        },
+        {
+          "label": "システム登録",
+          "icon": "データベースと上向きの矢印"
+        },
+        {
+          "label": "お客様への連絡",
+          "icon": "人と受話器"
+        }
+      ],
+      "highlight": {
+        "from": 2,
+        "to": 4,
+        "label": "ANACHROが自動化"
+      },
+      "caption": "人が担当するのは、受付とお客様への連絡だけ。"
+    },
+    {
+      "layout": "cycle",
+      "heading": [
+        "使うほど、",
+        "賢くなる。"
+      ],
+      "lead": [
+        "確認した結果を学習し、",
+        "読み取りの精度が上がります。"
+      ],
+      "center": "ANACHRO",
+      "steps": [
+        {
+          "label": "読み取り",
+          "icon": "書類と虫眼鏡"
+        },
+        {
+          "label": "確認",
+          "icon": "チェック印"
+        },
+        {
+          "label": "登録",
+          "icon": "データベース"
+        },
+        {
+          "label": "学習",
+          "icon": "電球"
+        }
+      ]
+    },
+    {
+      "layout": "venn",
+      "heading": [
+        "3つが重なる場所に、",
+        "ANACHROがある。"
+      ],
+      "circles": [
+        "現場の業務",
+        "AIの技術",
+        "不動産の知識"
+      ],
+      "center": "ANACHRO"
+    },
+    {
+      "layout": "pyramid",
+      "heading": "人とAIの役割分担。",
+      "levels": [
+        {
+          "label": "提案",
+          "desc": "人が担う"
+        },
+        {
+          "label": "判断",
+          "desc": "AIが材料をそろえる"
+        },
+        {
+          "label": "入力・転記",
+          "desc": "ANACHROが自動化"
+        }
+      ]
+    },
+    {
+      "layout": "matrix",
+      "heading": [
+        "自動化の範囲と、",
+        "導入の手軽さ。"
+      ],
+      "xAxis": {
+        "low": "導入が大変",
+        "high": "導入が手軽"
+      },
+      "yAxis": {
+        "low": "一部の作業だけ",
+        "high": "業務全体"
+      },
+      "items": [
+        {
+          "label": "ANACHRO",
+          "quadrant": "tr",
+          "highlight": true
+        },
+        {
+          "label": "基幹システムの刷新",
+          "quadrant": "tl"
+        },
+        {
+          "label": "一般的なOCR",
+          "quadrant": "br"
+        },
+        {
+          "label": "手作業",
+          "quadrant": "bl"
+        }
+      ]
+    },
+    {
+      "layout": "chart",
+      "heading": "入力作業の時間を、7割削減。",
+      "mark": "7割削減",
+      "tag": "サンプル値",
+      "title": "月あたりの入力時間",
+      "bars": [
+        {
+          "label": "導入前",
+          "value": 120,
+          "display": "120時間"
+        },
+        {
+          "label": "導入後",
+          "value": 36,
+          "display": "36時間",
+          "highlight": true
+        }
+      ],
+      "kpi": {
+        "title": "削減できる時間",
+        "value": "84時間",
+        "note": "1か月あたり"
+      },
+      "note": "※数値はサンプルです。実際の値はヒアリングの後に試算します。"
+    },
+    {
+      "layout": "numbers",
+      "heading": "サービス価格",
+      "lead": "当サービスは、完全従量課金です。",
+      "kpis": [
+        {
+          "title": "1件あたり",
+          "value": "100円",
+          "tone": "accent",
+          "note": "高確度で特定できた案件のみ課金"
+        },
+        {
+          "title": "高確度以外の結果",
+          "value": "課金対象外",
+          "note": "「確認が必要」「該当なし」は無料"
+        },
+        {
+          "title": "基本利用料",
+          "value": "0円",
+          "note": "固定費なし・従量課金のみ"
+        }
+      ]
+    },
+    {
+      "layout": "numbers",
+      "variant": "hero",
+      "heading": "入力の時間が、ここまで減る。",
+      "tag": "目標値",
+      "kpis": [
+        {
+          "title": "入力作業の削減",
+          "value": "〇〇%",
+          "tone": "accent",
+          "note": "ヒアリングの後に試算"
+        },
+        {
+          "title": "転記ミス",
+          "value": "〇件",
+          "note": "二重入力をなくした場合"
+        },
+        {
+          "title": "登録までの時間",
+          "value": "〇〇分",
+          "note": "申込から登録まで"
+        }
+      ]
+    },
+    {
+      "layout": "funnel",
+      "heading": "問い合わせを、取りこぼさない。",
+      "tag": "例",
+      "stages": [
+        {
+          "label": "問い合わせ",
+          "value": "〇〇件"
+        },
+        {
+          "label": "内見の予約",
+          "value": "〇〇件"
+        },
+        {
+          "label": "入居申込",
+          "value": "〇〇件"
+        },
+        {
+          "label": "契約",
+          "value": "〇〇件"
+        }
+      ]
+    },
+    {
+      "layout": "table",
+      "heading": "手作業とも、OCRとも違う。",
+      "columns": [
+        "手作業",
+        "一般的なOCR",
+        "ANACHRO"
+      ],
+      "rows": [
+        {
+          "label": "FAXの読み取り",
+          "cells": [
+            "✕",
+            "○",
+            "○"
+          ]
+        },
+        {
+          "label": "手書きへの対応",
+          "cells": [
+            "○",
+            "△",
+            "○"
+          ]
+        },
+        {
+          "label": "複数システムへの登録",
+          "cells": [
+            "✕",
+            "✕",
+            "○"
+          ]
+        },
+        {
+          "label": "確認の手間",
+          "cells": [
+            "✕",
+            "△",
+            "○"
+          ]
+        }
+      ],
+      "highlight": "ANACHRO"
+    },
+    {
+      "layout": "compare",
+      "heading": "住所照合サービスとは？",
+      "before": {
+        "label": "これまで",
+        "items": [
+          "住所を1件ずつ検索",
+          "条件を変えて再検索",
+          "件数に応じた人手が必要"
+        ]
+      },
+      "after": {
+        "label": "サービス導入後",
+        "items": [
+          "住所リストを登録",
+          "AIが自動・一括検索",
+          "特定結果をまとめて取得"
+        ]
+      },
+      "banner": "人手で1件ずつ探す業務を、AIの自動・一括検索へ"
+    },
+    {
+      "layout": "case",
+      "heading": [
+        "転記の手間が、",
+        "ほぼなくなりました。"
+      ],
+      "company": "賃貸管理会社 〇〇社（管理戸数 〇〇戸）",
+      "quote": [
+        "FAX で届く申込書を、",
+        "毎日 2 時間かけて入力していました。"
+      ],
+      "results": [
+        "入力時間 〇〇%削減",
+        "転記ミス 〇〇件 → 0件"
+      ]
+    },
+    {
+      "layout": "steps",
+      "heading": "導入までの流れ",
+      "lead": [
+        "業務のヒアリングから",
+        "定着の支援まで伴走します。"
+      ],
+      "steps": [
+        {
+          "title": "業務のヒアリング",
+          "desc": [
+            "今の業務とシステムを伺う"
+          ]
+        },
+        {
+          "title": "自動化の設計",
+          "desc": [
+            "対象の業務と効果を試算"
+          ]
+        },
+        {
+          "title": "試験導入",
+          "desc": [
+            "一部の業務で効果を確認"
+          ]
+        },
+        {
+          "title": "本格導入",
+          "desc": [
+            "対象を広げ、定着を支援"
+          ]
+        }
+      ],
+      "lastLabel": "START"
+    },
+    {
+      "layout": "steps",
+      "variant": "horizontal",
+      "heading": "導入までの流れ",
+      "steps": [
+        {
+          "title": "ヒアリング",
+          "desc": [
+            "今の業務を伺う"
+          ]
+        },
+        {
+          "title": "設計",
+          "desc": [
+            "効果を試算"
+          ]
+        },
+        {
+          "title": "試験導入",
+          "desc": [
+            "一部で確認"
+          ]
+        },
+        {
+          "title": "本格導入",
+          "desc": [
+            "定着を支援"
+          ]
+        }
+      ],
+      "lastLabel": "START"
+    },
+    {
+      "layout": "timeline",
+      "heading": "3か月で本格導入へ。",
+      "tag": "目安",
+      "periods": [
+        "1か月目",
+        "2か月目",
+        "3か月目"
+      ],
+      "tasks": [
+        {
+          "title": "業務のヒアリング",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "title": "自動化の設計",
+          "start": 1,
+          "end": 2
+        },
+        {
+          "title": "試験導入",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "title": "本格導入の準備",
+          "start": 3,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "layout": "roadmap",
+      "heading": "書類から、業務全体の自動化へ。",
+      "current": 1,
+      "phases": [
+        {
+          "label": "書類",
+          "items": [
+            "FAX・紙の読み取り"
+          ]
+        },
+        {
+          "label": "転記",
+          "items": [
+            "システム連携"
+          ]
+        },
+        {
+          "label": "対応",
+          "items": [
+            "電話・メール"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "team",
+      "heading": "専任チームが、伴走します。",
+      "top": {
+        "title": "ANACHRO 導入チーム",
+        "desc": "窓口は 1 つ"
+      },
+      "members": [
+        {
+          "title": "業務設計",
+          "desc": "業務を整理",
+          "icon": "フローチャート"
+        },
+        {
+          "title": "システム連携",
+          "desc": "連携を構築",
+          "icon": "歯車"
+        },
+        {
+          "title": "定着支援",
+          "desc": "使い方を支援",
+          "icon": "人と吹き出し"
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "heading": "よくあるご質問",
+      "items": [
+        {
+          "q": "今のシステムのままで使えますか？",
+          "a": "はい。今のシステムに合わせて連携します。"
+        },
+        {
+          "q": "手書きの書類も読み取れますか？",
+          "a": "読み取れます。迷う箇所は人が確認します。"
+        },
+        {
+          "q": "どれくらいで使い始められますか？",
+          "a": "試験導入は最短〇〇週間です。"
+        }
+      ]
+    },
+    {
+      "layout": "pricing",
+      "heading": "料金プラン",
+      "note": "※価格は税抜です。",
+      "plans": [
+        {
+          "name": "ライト",
+          "price": "〇〇円",
+          "unit": "／月",
+          "features": [
+            "書類のデータ化",
+            "月 〇〇件まで"
+          ]
+        },
+        {
+          "name": "スタンダード",
+          "price": "〇〇円",
+          "unit": "／月",
+          "features": [
+            "データ化と転記",
+            "月 〇〇件まで"
+          ],
+          "highlight": true
+        },
+        {
+          "name": "エンタープライズ",
+          "price": "個別見積",
+          "features": [
+            "全機能",
+            "専任の担当者"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "twocol",
+      "heading": "ANACHROについて",
+      "body": [
+        "ANACHROは、不動産業界に残る",
+        "紙・FAX・電話・手入力の業務を、",
+        "AIとデジタル技術で自動化するサービスです。"
+      ],
+      "facts": [
+        {
+          "label": "対象",
+          "value": "不動産会社"
+        },
+        {
+          "label": "提供",
+          "value": "株式会社〇〇"
+        }
+      ]
+    },
+    {
+      "layout": "arch",
+      "heading": "全体構成（いま）",
+      "columns": [
+        {
+          "nodes": [
+            "CSVアップロード",
+            "API受付",
+            {
+              "label": "Sweep（1分）",
+              "note": "stgは無し"
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "label": "C",
+              "sub": "starter（Lambda）",
+              "tone": "sol"
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "label": "W ×並列数",
+              "sub": "ECS Fargate",
+              "tone": "hi",
+              "stack": true
+            }
+          ]
+        },
+        {
+          "nodes": [
+            "外部サイト"
+          ]
+        }
+      ],
+      "store": {
+        "label": "Q：PostgreSQL",
+        "sub": "jobs・account_locks"
+      },
+      "edges": [
+        {
+          "from": "CSVアップロード",
+          "to": "C"
+        },
+        {
+          "from": "API受付",
+          "to": "C"
+        },
+        {
+          "from": "Sweep（1分）",
+          "to": "C"
+        },
+        {
+          "from": "C",
+          "to": "W ×並列数",
+          "label": "RunTask"
+        },
+        {
+          "from": "W ×並列数",
+          "to": "外部サイト"
+        },
+        {
+          "from": "W ×並列数",
+          "to": "Q：PostgreSQL",
+          "label": "take_next_work"
+        },
+        {
+          "from": "C",
+          "to": "Q：PostgreSQL",
+          "label": "数える",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "layout": "flowchart",
+      "heading": "Wの処理ループ",
+      "nodes": [
+        {
+          "label": "起動（約43秒）",
+          "type": "start"
+        },
+        {
+          "label": "ジョブと錠を取る",
+          "note": "take_next_work"
+        },
+        "外部サイトにログイン",
+        {
+          "label": "明細を1件処理",
+          "tone": "sol"
+        },
+        {
+          "label": "20件か45分？",
+          "type": "decision",
+          "yes": "はい"
+        },
+        "待ちに戻す",
+        {
+          "label": "同じ錠で次のジョブ？",
+          "type": "decision"
+        }
+      ],
+      "loops": [
+        {
+          "from": 5,
+          "to": 4,
+          "label": "いいえ",
+          "side": "right"
+        },
+        {
+          "from": 7,
+          "to": 4,
+          "label": "あり",
+          "side": "left"
+        }
+      ],
+      "exit": {
+        "from": 7,
+        "label": "なし",
+        "box": "錠を返して終了"
+      },
+      "notes": [
+        {
+          "title": "仕事が続く限り降りない",
+          "desc": "1本が9ジョブ・8時間25分"
+        }
+      ]
+    },
+    {
+      "layout": "state",
+      "heading": "ジョブの状態",
+      "states": [
+        {
+          "name": "queued",
+          "sub": "待ち"
+        },
+        {
+          "name": "running",
+          "sub": "処理中",
+          "tone": "hi"
+        },
+        {
+          "name": "done",
+          "sub": "完了",
+          "tone": "sol"
+        },
+        {
+          "name": "stopped",
+          "sub": "止めた",
+          "tone": "warn"
+        }
+      ],
+      "start": {
+        "to": "queued",
+        "label": "受付"
+      },
+      "transitions": [
+        {
+          "from": "queued",
+          "to": "running",
+          "label": "Wが取る"
+        },
+        {
+          "from": "running",
+          "to": "queued",
+          "label": "20件か45分で譲る"
+        },
+        {
+          "from": "running",
+          "to": "done",
+          "label": "全明細を処理"
+        },
+        {
+          "from": "running",
+          "to": "stopped",
+          "label": "証明書切れ"
+        },
+        {
+          "from": "stopped",
+          "to": "queued",
+          "label": "原因が解消",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "layout": "gantt",
+      "heading": "11/26 stgで止まった流れ",
+      "ticks": [
+        "18時",
+        "21時",
+        "0時",
+        "3時",
+        "6時",
+        "9時",
+        "12時",
+        "15時"
+      ],
+      "rows": [
+        {
+          "label": "Sweep",
+          "bars": [
+            {
+              "from": 0,
+              "to": 7,
+              "tone": "dashed",
+              "text": "11/24に消えていた"
+            }
+          ]
+        },
+        {
+          "label": "W #1",
+          "bars": [
+            {
+              "from": 0,
+              "to": 0.7,
+              "tone": "sol",
+              "end": "x",
+              "text": "20:08 降りる"
+            }
+          ]
+        },
+        {
+          "label": "W #3",
+          "bars": [
+            {
+              "from": 0,
+              "to": 3.4,
+              "tone": "sol",
+              "end": "x",
+              "text": "04:18 降りる"
+            }
+          ]
+        },
+        {
+          "label": "処理",
+          "bars": [
+            {
+              "from": 0,
+              "to": 3.5,
+              "tone": "hi"
+            },
+            {
+              "from": 3.5,
+              "to": 6.2,
+              "tone": "warn",
+              "text": "8時間 停止",
+              "inside": true
+            },
+            {
+              "from": 6.2,
+              "to": 7,
+              "tone": "sol"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "tree",
+      "heading": "なぜこう変えるか",
+      "root": [
+        "いまの形に",
+        "Sweepを足す"
+      ],
+      "branches": [
+        {
+          "title": "原因はSweepの不在だけ",
+          "note": "週末は完走した"
+        },
+        {
+          "title": "毎回起動は遅い",
+          "note": "20件ごとに起動43秒"
+        },
+        {
+          "title": "常駐は高い",
+          "note": "1本 月13,000円"
+        }
+      ]
+    },
+    {
+      "layout": "delta",
+      "heading": "どう変えるか",
+      "rows": [
+        {
+          "label": "stgのSweep",
+          "before": "試験中だけ手で付ける",
+          "after": "CDKで常設",
+          "change": true
+        },
+        {
+          "label": "割り振り",
+          "before": "take_next_work",
+          "after": "変えない",
+          "change": false
+        },
+        {
+          "label": "付け外し",
+          "before": "手で付ける運用",
+          "after": "11/24に消えた",
+          "change": "warn"
+        }
+      ]
+    },
+    {
+      "layout": "contrast",
+      "heading": "違いはSweepの有無だけ",
+      "left": {
+        "label": "Sweepなし",
+        "steps": [
+          "Wが降りる",
+          {
+            "label": "誰も起こさない",
+            "style": "dashed"
+          },
+          {
+            "label": "8時間 停止",
+            "style": "warn"
+          }
+        ]
+      },
+      "right": {
+        "label": "Sweepあり",
+        "steps": [
+          "Wが降りる",
+          "SweepがCを呼ぶ",
+          {
+            "label": "新しいWが続ける",
+            "style": "sol"
+          }
+        ],
+        "note": "03:34 → 03:34:58 起動"
+      }
+    },
+    {
+      "layout": "options",
+      "heading": "直し方を3案で比べる",
+      "options": [
+        {
+          "title": "案1 いまの形",
+          "pick": "おすすめ",
+          "nodes": [
+            {
+              "label": "C",
+              "tone": "sol",
+              "edge": "RunTask"
+            },
+            {
+              "label": "W",
+              "tone": "hi"
+            }
+          ],
+          "side": {
+            "of": 2,
+            "label": "Q",
+            "shape": "store",
+            "edge": "取りに行く"
+          },
+          "verdict": "費用ほぼ0円",
+          "good": true
+        },
+        {
+          "title": "案2 毎回起動",
+          "nodes": [
+            {
+              "label": "C",
+              "tone": "sol",
+              "edge": "ジョブ指定"
+            },
+            {
+              "label": "W",
+              "tone": "hi",
+              "note": "20件で終了"
+            }
+          ],
+          "verdict": "20件ごとに起動"
+        },
+        {
+          "title": "案3 常駐",
+          "nodes": [
+            {
+              "label": "C",
+              "tone": "sol"
+            },
+            {
+              "label": "指示箱",
+              "shape": "store"
+            },
+            {
+              "label": "W（常駐）",
+              "tone": "hi"
+            }
+          ],
+          "verdict": "1本 月13,000円"
+        }
+      ]
+    }
+  ]
+}
