@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: rules の構成と読まれるタイミング
-description: Claude Code に入れる rules（常に読まれる 7 本と、場面で読まれる 5 本）の中身と読まれる条件。
+description: Claude Code に入れる rules（常に読まれる 8 本と、場面で読まれる 5 本）の中身と読まれる条件。
 tags: [claude-code, rules]
 generated:
   by: claude-code/2.1.330
@@ -13,9 +13,9 @@ sources:
 
 # rules の構成と読まれるタイミング
 
-everything-claude-code のルール 71 本（常に読まれる量 約 2 万字）を、ECRS（削除・結合・置き換え・簡素化）で分解し直したもの。常に読まれる量は約 2,800 字。
+everything-claude-code のルール 71 本（常に読まれる量 約 2 万字）を、ECRS（削除・結合・置き換え・簡素化）で分解し直したもの。常に読まれる量は約 3,100 字。
 
-## 常に読まれる（`paths:` なし、7 本）
+## 常に読まれる（`paths:` なし、8 本）
 
 | ファイル | 中身 |
 |---|---|
@@ -26,6 +26,7 @@ everything-claude-code のルール 71 本（常に読まれる量 約 2 万字�
 | `common/review.md` | レビューの使いどころと重大度ごとの扱い |
 | `common/tdd.md` | テスト駆動の方針。本番・継続保守のコードは設計でテストを決めて TDD。試作・軽いツールは、やるかを着手前に 1 回相談する |
 | `common/docs.md` | 資料は OKF（Open Knowledge Format v0.3）で書く |
+| `common/communication.md` | 人に向けて書くとき。読み手と求める反応を先に決める、結論から読み手の言葉で、事実と推測を分ける、取り消せない送信は先に見せる。Slack の細かい決まりは常に読ませず、`slack-post` スキルと投稿前の hook に置く |
 
 ## 場面で読まれる（`paths:` あり、5 本）
 

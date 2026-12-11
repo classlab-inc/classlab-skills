@@ -1,0 +1,18 @@
+{
+  "description": "Slack に投稿する直前に文面を点検する（slack-post スキルの決まり）。リンクになっていない番号とチャンネルへの 2 行以上の親投稿を止め、全員への通知は確認を出す",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Ss]lack.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/slack-post-check.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

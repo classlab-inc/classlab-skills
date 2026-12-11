@@ -1,5 +1,9 @@
 # 更新履歴
 
+## 2026-12-11
+
+- **追加** スキル `slack-post`（AI が Slack に投稿するときの行動規範・書き方・MCP での送り方と、書き方の 5 案のサンプル）と、Slack に投稿する直前の点検 hook（`hooks/`。リンクになっていない番号・2 行以上の親投稿を止め、全員への通知は確認）。rules に `common/communication.md`（人に向けて書くときの土台、約 260 字）を足し、常に読まれる量は約 3,100 字になった。プラグインの版は 0.2.0。
+
 ## 2026-11-29
 
 - **公開** スキル 4 個（ai-image-gen・ai-image-gen-pro・ai-gateway-llm・flow-animation）、rules（常に読まれる 7 本・場面で読まれる 5 本）、エージェント 10 個と /plan（everything-claude-code 由来、MIT）、インストーラ（install.sh・install-rules.sh・install-agents.sh・install-others.sh）、設定整理の道具（tools/config-audit）を公開した。
