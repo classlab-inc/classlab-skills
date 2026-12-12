@@ -1,8 +1,10 @@
 {
   "name": "classlab-skills",
-  "version": "0.3.0",
-  "description": "画像生成・資料のスライド・別の LLM への質問・業務フローの動く図・Slack への投稿の決まりのスキル 6 個と、Slack 投稿前の点検 hook、レビュー用などのエージェント 10 個・/plan",
-  "author": { "name": "ClassLab Inc." },
+  "version": "0.4.0",
+  "description": "画像生成・資料のスライド・動画を読む・別の LLM への質問・業務フローの動く図・Slack への投稿の決まりのスキル 7 個と、Slack 投稿前の点検 hook、レビュー用などのエージェント 10 個・/plan",
+  "author": {
+    "name": "ClassLab Inc."
+  },
   "license": "MIT",
   "homepage": "https://github.com/classlab-inc/classlab-skills",
   "repository": "https://github.com/classlab-inc/classlab-skills"
