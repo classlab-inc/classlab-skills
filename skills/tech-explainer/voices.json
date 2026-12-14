@@ -1,0 +1,22 @@
+{
+  "harune": {
+    "engine": "elevenlabs",
+    "voiceId": "c2XJrw7TvNGtOc6r0ijG",
+    "model": "eleven_v4",
+    "languageCode": "ja",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "yusuke": {
+    "engine": "elevenlabs",
+    "voiceId": "94gBdmmazJ025HbvF78b",
+    "model": "eleven_v4",
+    "languageCode": "ja",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  }
+}

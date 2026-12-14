@@ -14,7 +14,7 @@ generated:
 
 ## API キー
 
-`ai-image-gen`・`ai-image-gen-pro`・`ai-gateway-llm` は、要るときに次の順でキーを探す。
+`ai-image-gen`・`ai-image-gen-pro`・`ai-gateway-llm` は、要るときに次の順でキーを探す。`tech-explainer` の声（ElevenLabs の `ELEVENLABS_API_KEY`）も同じ順で探す（2 のファイルは、`ELEVENLABS_ENV_FILE` で指したファイル → スキルのフォルダの `.env`）。
 
 1. 環境変数（例: `AI_GATEWAY_API_KEY`）
 2. スキルのフォルダの `.env`

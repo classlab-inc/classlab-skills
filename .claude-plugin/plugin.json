@@ -1,7 +1,7 @@
 {
   "name": "classlab-skills",
-  "version": "0.4.0",
-  "description": "画像生成・資料のスライド・動画を読む・別の LLM への質問・業務フローの動く図・Slack への投稿の決まりのスキル 7 個と、Slack 投稿前の点検 hook、レビュー用などのエージェント 10 個・/plan",
+  "version": "0.5.0",
+  "description": "画像生成・資料のスライド・動く技術解説動画・動画を読む・別の LLM への質問・業務フローの動く図・Slack への投稿の決まりのスキル 8 個と、Slack 投稿前の点検 hook、レビュー用などのエージェント 10 個・/plan",
   "author": {
     "name": "ClassLab Inc."
   },

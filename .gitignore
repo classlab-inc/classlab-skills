@@ -5,3 +5,8 @@ node_modules/
 .DS_Store
 # ANACHRO のロゴ・宣伝画像は公開しない（ClassLab. のロゴだけ可。2026-12-11）
 skills/ai-slide-gen/brands/anachro/
+# tech-explainer の見本を build・check・render したときの出力（作品のフォルダの中にできる）
+skills/tech-explainer/examples/**/captures/
+skills/tech-explainer/examples/**/explainer.html
+skills/tech-explainer/examples/**/check-*/
+skills/tech-explainer/examples/**/narration/

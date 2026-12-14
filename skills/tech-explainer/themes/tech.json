@@ -1,0 +1,19 @@
+{
+  "name": "tech",
+  "description": "白い地に濃紺の字と枠・青灰の未実行・空色の強調。疑似 3D の厚みつき（社内の技術の勉強会の既定）",
+  "colors": {
+    "ink": "#0F1E3D",
+    "gray": "#B6C2D3",
+    "accent": "#7DD3FC",
+    "white": "#FFFFFF",
+    "bg": "#FFFFFF",
+    "warn": "#F97316",
+    "onAccent": "#0F1E3D",
+    "done": "#0F1E3D",
+    "shade": "#0F1E3D"
+  },
+  "markOpacity": 1,
+  "depth": { "on": true, "size": 8, "side": 0.5, "shadow": 0.16 },
+  "font": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", sans-serif",
+  "mono": "\"SF Mono\", Menlo, Consolas, \"Hiragino Sans\", monospace"
+}

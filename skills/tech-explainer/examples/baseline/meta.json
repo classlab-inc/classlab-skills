@@ -1,0 +1,16 @@
+{
+  "chrome": "Chrome/159.0.8154.59",
+  "fonts": [
+    "Hiragino Sans",
+    "Menlo"
+  ],
+  "shots": [
+    "01-05.png",
+    "07-05.png",
+    "22-05.png",
+    "27-05.png"
+  ],
+  "platform": "darwin 25.6.0",
+  "node": "v22.23.4",
+  "createdAt": "2026-12-14"
+}
