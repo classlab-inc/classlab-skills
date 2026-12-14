@@ -57,7 +57,7 @@ bash scripts/install-rules.sh --yes
 - Node.js 18 以上
 - `ai-gateway-llm` は、スキルのフォルダで一度だけ `npm install` を実行する
 - `flow-animation` で mp4 を書き出すときは puppeteer と ffmpeg
-- `tech-explainer` は Node.js 22 以上・Google Chrome（`/Applications`）・`npm i -g puppeteer`・ffmpeg（`brew install ffmpeg`）。声を付けるときは ElevenLabs の有料のプランの API キー（`ELEVENLABS_API_KEY`。無ければ声を作るときにダイアログで受け取ってキーチェーンに保存する）。そろっているか・同じに出るかは `node scripts/doctor.mjs` で確かめられる
+- `tech-explainer` は Node.js 22 以上・Google Chrome（`/Applications`）・`npm i -g puppeteer`・ffmpeg（`brew install ffmpeg`）。声を付けるときは ElevenLabs の有料のプランの API キー（会社の共有のキーを管理者からもらう。`ELEVENLABS_API_KEY`。無ければ声を作るときにダイアログで受け取ってキーチェーンに保存する）。そろっているか・同じに出るかは `node scripts/doctor.mjs` で確かめられる
 - `video-read` は Codex CLI 0.177 以降（ログイン済み）。古い版では GPT-6.3 Astra が使えないので `codex update` で上げる
 - `ai-slide-gen` は Codex（ログイン済み）。画像の加工・PDF に `sharp`・`pdf-lib` を使い、Codex に同梱のものが無ければ `scripts` フォルダで `npm install sharp pdf-lib` を実行する。そろっているかは `node scripts/deck.mjs doctor` で確かめられる
 
