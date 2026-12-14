@@ -1,0 +1,228 @@
+/* 解説動画エンジンの見た目（engine.css）
+ * 場面ファイルの書き方は engine.js の先頭のコメントを見る。ここは engine の担当だけが触る。
+ * 色はテーマの役の変数だけで描く（--ink・--gray・--accent・--white・--bg・--warn・--on-accent・--done・--shade）。
+ * 値は engine.js が起動のときに themes/<名前>.json から入れる（下の :root は tech の値で、テーマが無いときの控え）。
+ * 動きは全部 engine.js が時刻から計算するので、CSS の transition と animation は使わない（__frame で撮るときに途中のコマがずれるため）。
+ */
+:root {
+  --ink: #0F1E3D;
+  --gray: #B6C2D3;
+  --accent: #7DD3FC;
+  --white: #FFFFFF;
+  --bg: #FFFFFF;
+  --warn: #F97316;
+  --on-accent: #0F1E3D;
+  --done: #0F1E3D;
+  --shade: #0F1E3D;
+  --mark: #7DD3FC;
+  --shade-a: rgba(15, 30, 61, 0.3);
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, "Hiragino Sans", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; transition: none !important; animation: none !important; }
+html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden; }
+body { font-family: var(--font); font-weight: 600; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+#viewport { position: fixed; inset: 0; background: var(--bg); }
+#frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--bg); }
+.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: var(--bg); }
+
+/* ---------- ヘッダー（y 0〜90） ---------- */
+.hd { position: absolute; left: 80px; top: 14px; width: 1760px; height: 70px; display: flex; align-items: center; }
+.logo { display: flex; align-items: flex-end; gap: 6px; height: 42px; }
+.logo i { display: block; width: 13px; }
+.logo i:nth-child(1) { height: 42px; background: var(--ink); }
+.logo i:nth-child(2) { height: 21px; background: var(--gray); }
+.logo i:nth-child(3) { height: 42px; background: var(--accent); }
+.hd-name { margin-left: 20px; font-size: 28px; font-weight: 800; letter-spacing: 0.02em; }
+.hd-global { z-index: 40; pointer-events: none; }
+.hd-no { margin-left: auto; font-size: 30px; font-weight: 800; letter-spacing: 0.04em; }
+
+/* ---------- 見出し（y 100〜230） ---------- */
+.ttl { position: absolute; left: 80px; top: 100px; font-size: 64px; font-weight: 800; line-height: 1.2; white-space: pre; letter-spacing: 0.01em;
+  font-feature-settings: "palt"; }
+/* 見出しは palt で詰める（「の『」の空きが消える）。読点・句点は元の幅に戻す（engine.js が .pu で包む）。
+ * 『「（ で始まる見出しは、palt で残る括弧の左の空き（約 0.05em）のぶん左へ寄せて、ほかの場面と左端をそろえる（engine.js が .open を付ける） */
+.ttl .pu { font-feature-settings: normal; }
+.ttl.open { margin-left: -0.05em; }
+.subttl { position: absolute; left: 82px; top: 186px; font-size: 30px; font-weight: 600; line-height: 1.3; white-space: pre; }
+.mk { background: linear-gradient(transparent 56%, var(--mark) 56%, var(--mark) 94%, transparent 94%); padding: 0 0.06em; }
+
+/* ---------- 状態バッジ（右上・見出しの行） ---------- */
+.status { position: absolute; right: 80px; top: 116px; height: 58px; padding: 0 26px; border-radius: 29px; display: flex; align-items: center; gap: 12px;
+  font-size: 28px; font-weight: 800; white-space: pre; border: 3px solid var(--ink); }
+
+/* ---------- 下の帯（ステージの下端 y 798〜874） ---------- */
+.band { position: absolute; left: 80px; width: 1760px; top: 798px; height: 76px; border-radius: 22px; background: var(--ink); color: var(--white);
+  display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; white-space: pre; letter-spacing: 0.02em; }
+/* 帯の強調は、強調の色の塗りに強調の上の字の色のカプセル（強調の色を字の色にしない） */
+.band .em { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 0 0.3em; border-radius: 10px; line-height: 1.32; margin: 0 0.06em; }
+
+/* ---------- 字幕（y 900〜990） ---------- */
+.cap { position: absolute; left: 80px; width: 1760px; top: 896px; height: 98px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 32px; font-weight: 600; line-height: 1.45; white-space: pre; }
+
+/* ---------- 進み具合（y 1010〜1050） ---------- */
+.pg { position: absolute; left: 80px; top: 1012px; height: 36px; width: 1760px; display: flex; align-items: center; }
+body:not(.capture) .pg { width: 1280px; }
+.pg-bar { position: relative; flex: 1; height: 36px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.pg-seg { position: relative; flex: 1; height: 12px; border-radius: 6px; background: var(--white); border: 2px solid var(--gray); overflow: hidden; }
+.pg-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+.pg-dot { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ink); border: 3px solid var(--white); }
+.pg-no { width: 150px; white-space: nowrap; text-align: right; font-size: 28px; font-weight: 800; letter-spacing: 0.04em; }
+
+/* ---------- 再生の操作（進み具合の右端。capture では出さない） ---------- */
+#ctl { position: absolute; left: 1384px; top: 1008px; height: 44px; display: flex; gap: 8px; z-index: 50; }
+body.capture #ctl { display: none; }
+#ctl button { height: 44px; min-width: 48px; padding: 0 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+  font: 800 20px var(--font); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#ctl button svg { width: 22px; height: 22px; }
+#ctl button.on { background: var(--accent); color: var(--on-accent); }
+#ctl .sep { width: 6px; }
+
+/* ---------- ノード ---------- */
+.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.nd { position: absolute; }
+.nd > svg.skin { position: absolute; left: 0; top: 0; overflow: visible; }
+.nd .body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 24px; text-align: center; }
+/* 箱の内側の余白（上下・左右）。字と枠のあいだは check が 上下 10px・左右 16px 以上を求める（engine.js の MARGIN）。nodes.js の PAD と同じ値にする */
+.nd.row .body { flex-direction: row; justify-content: flex-start; gap: 22px; padding: 16px 28px; text-align: left; }
+.nd.row .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.nd .txt { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nd .lb { font-size: 30px; font-weight: 800; line-height: 1.25; white-space: pre; }
+.nd .sb { font-size: 24px; font-weight: 600; line-height: 1.4; white-space: pre; }
+.nd .ic { position: relative; flex: none; display: flex; }
+.nd .ic svg { display: block; }
+.nd .lns { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; align-self: stretch; }
+.nd .ln { position: relative; display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; line-height: 1.3; padding: 5px 12px;
+  border-radius: 8px; white-space: pre; }
+.nd .ln .lhatch { position: absolute; inset: 0; border-radius: 8px; opacity: 0;
+  background: repeating-linear-gradient(135deg, var(--gray) 0 3px, transparent 3px 12px); }
+.nd .ln .lmk { position: absolute; left: 0; right: 0; bottom: 3px; height: 46%; border-radius: 4px; opacity: 0; background: var(--mark); }
+/* 強調の塗りの箱の中の active の行は、マーカーではなく下線 */
+.nd .ln .lul { position: absolute; left: 12px; right: 12px; bottom: 1px; height: 4px; border-radius: 2px; opacity: 0; background: var(--on-accent); }
+.nd .ln > span { position: relative; }
+/* 行の頭の札は行の字と同じ大きさ（既定 24px）。色は engine.js が tone と idle から決める */
+.nd .ln .lt { position: relative; flex: none; font-size: 1em; font-weight: 800; padding: 0.08em 0.58em; border-radius: 0.6em; }
+.nd .ln .lx { position: relative; flex: none; width: 1.08em; height: 1.08em; }
+.nd .ln .lx svg { display: block; width: 100%; height: 100%; }
+/* 行の ✓ は頭の決まった場所（26px＋間 10px）。done になる行がある箱では、全部の行にこの場所を取っておく */
+.nd .ln .chk { position: relative; flex: none; display: block; width: 1.08em; height: 1.08em; opacity: 0; }
+.nd .ln .chk svg { display: block; width: 100%; height: 100%; }
+/* ✓ の場所を取った行は、マーカーと下線を ✓ の場所の右から引く（字の左に 12px だけ出す） */
+.nd .ln.cslot .lmk { left: calc(1.08em + 10px); }
+.nd .ln.cslot .lul { left: calc(1.08em + 22px); }
+/* label: 候補（差し替え）を grid の 1 マスに重ねる。✓ は字の流れに入れず、左の外にぶら下げる（字の大きさに比例） */
+.nd .lbw { position: relative; display: inline-grid; }
+.nd .lbv { position: relative; grid-area: 1 / 1; }
+.nd .lbv .lmk { position: absolute; left: -4px; right: -4px; bottom: 0.06em; height: 0.48em; background: var(--mark); opacity: 0; }
+.nd .lbv .lb { position: relative; }
+.nd .lb .chk { position: absolute; left: -1.1em; top: 0.2em; width: 0.8em; height: 0.8em; display: block; opacity: 0; }
+.nd .lb .chk svg { display: block; width: 100%; height: 100%; }
+/* 箱の中の label の mark は状態に従う（--mkc 強調の色のマーカー、--mku 下線。nodes.js が入れる） */
+.nd .mk { background: linear-gradient(transparent 86%, var(--mku, transparent) 86%, var(--mku, transparent) 97%, transparent 97%),
+  linear-gradient(transparent 56%, var(--mkc, var(--mark)) 56%, var(--mkc, var(--mark)) 94%, transparent 94%); }
+
+/* 書類・たとえ話の枠は左上から詰める */
+.nd.k-doc .body, .nd.k-panel .body { align-items: flex-start; justify-content: flex-start; text-align: left; padding: 24px 30px; }
+.nd.k-doc .txt, .nd.k-panel .txt { align-items: flex-start; }
+.nd.k-doc .hdr, .nd.k-panel .hdr { display: flex; align-items: center; gap: 12px; }
+.nd.k-panel .body { padding-top: 34px; }
+.nd.k-frame .body { display: none; }
+.nd.k-text .body, .nd.k-icon .body, .nd.k-logo .body { padding: 0; }
+
+/* 表（kind: table。nodes.js）: 見出しの帯に名前を左寄せ（帯の高さは nodes.js が名前の字から入れる）。行も左寄せで、字の左は帯の名前とそろえる（8＋12＝20px）。
+ * 行のあいだに灰の区切り（左右 20px 空ける）。区切りは下の行の頭に付けるので、行と一緒に出て、帯の下と最後の行の下には引かれない */
+.nd.k-table .body { align-items: stretch; justify-content: flex-start; padding: 0; gap: 0; text-align: left; }
+.nd.k-table .hdr { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.nd.k-table .txt { align-items: flex-start; }
+.nd.k-table .lns { gap: 12px; padding: 10px 8px 12px; align-items: stretch; }
+/* 区切りの場所は変数（padScale の表は nodes.js の tableStyle が行のあいだに合わせて入れる。書かない表は既定の値のまま） */
+.nd.k-table .ln + .ln::before { content: ''; position: absolute; left: var(--sep-x, 12px); right: var(--sep-x, 12px); top: var(--sep-top, -7px); height: 2px; background: var(--gray); }
+/* 等幅（font: 'mono'）: 字だけの箱は label と sub、ほかの箱は sub と行の字（題は読ませる字なので本文の書体のまま。行の頭の札も本文の書体） */
+.nd.mono .sb, .nd.mono .ln .lt-text, .nd.k-text.mono .lb { font-family: var(--mono); }
+/* 右の字（aside）: row の箱は右の端、ほかの箱は字の下に右寄せ。色は nodes.js が muted の灰を入れる */
+.nd .ln.aside { flex: none; align-self: flex-end; }
+.nd.row .ln.aside { align-self: center; margin-left: auto; }
+
+/* 枠の札と番号の丸: 塗り・字・縁の色は engine.js が状態から決める（idle は白にグレーの縁・グレーの字） */
+.nd .num { position: absolute; left: 14px; top: 14px; width: 50px; height: 50px; border-radius: 50%; color: var(--white); border: 3px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; }
+.nd.row .num { position: static; flex: none; }
+.nd .tag { position: absolute; left: 24px; top: -23px; height: 46px; padding: 0 18px; border-radius: 23px; color: var(--white); border: 3px solid var(--ink);
+  display: flex; align-items: center; font-size: 24px; font-weight: 800; white-space: pre; }
+.nd .xm { position: absolute; right: -20px; top: -20px; width: 46px; height: 46px; opacity: 0; }
+.nd .xm svg { display: block; width: 46px; height: 46px; }
+/* icon の ✕ は絵の右上に付ける */
+.nd.k-icon .ic .xm { right: -18px; top: -14px; }
+
+/* ---------- 線 ---------- */
+svg.edges { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+svg.edges path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- バッジ ---------- */
+.bdg { position: absolute; height: 46px; padding: 0 18px; border-radius: 23px; display: flex; align-items: center; gap: 8px;
+  font-size: 24px; font-weight: 800; white-space: pre; opacity: 0; }
+.bdg.icon-only { width: 46px; padding: 0; justify-content: center; }
+.bdg svg, .status svg { width: 1em; height: 1em; display: block; flex: none; }
+.tone-dark { background: var(--ink); color: var(--white); border: 2px solid var(--ink); }
+.tone-lime { background: var(--accent); color: var(--on-accent); border: 2px solid var(--ink); }
+.tone-light { background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
+/* 行の頭の見えない札（tagTone: 'none'）: 場所だけ取り、札の無い行の高さと字の頭を札のある行にそろえる（枠の太さも同じに取る） */
+.nd .ln .lt.tone-none { visibility: hidden; border: 2px solid transparent; }
+.elabel { position: absolute; height: 38px; padding: 0 14px; border-radius: 19px; display: flex; align-items: center; background: var(--white);
+  border: 2px solid var(--gray); font-size: 21px; font-weight: 800; white-space: pre; }
+/* 線の横の札（labelPos が 'on' 以外。edges.js が side を付ける）: 枠の無い字。地の色の縁取り（字の外に 4px。paint-order で字の下に描く）で、
+ * 線や箱の縁に近くても読める。字は 24px（ステージの中の字の下限。丸札の 21px より大きい）。大きさは 字の幅＋8px × 32px（lib.js の SIDE_LABEL と同じ）。
+ * 図の大きさ（figures の size）で大きくした札は、edges.js が字の大きさと高さを style に書く（lib.js の labelDims） */
+.elabel.side { height: 32px; padding: 0 4px; border: none; border-radius: 0; background: none; color: var(--ink); font-size: 24px;
+  -webkit-text-stroke: 8px var(--white); paint-order: stroke fill; }
+
+/* 字の中の記号（✓ ✕ ⏸）は SVG に置き換える。絵文字の書体で色が付かないように */
+.gl { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; }
+.gl svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- アイコン（viewBox 0 0 64 64） ---------- */
+.ico .s { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ico .f { fill: currentColor; }
+.ico .a { fill: var(--ac, var(--accent)); }
+.ico .w { fill: var(--white); }
+.ico .o { stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- v2 の図形（矢印・弧・棒）と動きの効果（packet・type の字・count の数） ---------- */
+.nd.k-arrow, .nd.k-arc { pointer-events: none; }
+.nd > svg.geo { position: absolute; left: 0; top: 0; overflow: visible; }
+.arclabel { position: absolute; font-size: 30px; font-weight: 800; white-space: pre; }
+.nd.k-bar .bl { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; white-space: pre; overflow: visible; }
+.nd.k-bar .bv { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: flex-end;
+  font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; white-space: pre; }
+/* 帯（span。第 3 回）の中の字: 帯の真ん中に太字 */
+.nd.k-span .spl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; line-height: 1.2; white-space: pre; }
+.pkt { position: absolute; height: 44px; padding: 0 16px; border-radius: 22px; display: flex; align-items: center; gap: 8px;
+  font-size: 24px; font-weight: 800; white-space: pre; }
+.pkt.icon-only { width: 44px; padding: 0; justify-content: center; }
+.pkt svg { width: 1em; height: 1em; display: block; flex: none; }
+.cv { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+/* type のカーソル: 次の字の左に、その箱の字の色の縦棒（--caret は nodes.js が状態の字の色を入れる。強調の塗りの上でも見える） */
+.ch.caret { box-shadow: inset 0.12em 0 0 var(--caret, var(--ink)); }
+.ch.caret > svg { opacity: 0; } /* カーソルの位置の ✓ などの絵の字は、まだ出さない */
+/* 疑似 3D のテーマでは、バッジと札にも小さな厚み（影）を付ける */
+body.depth .bdg, body.depth .status, body.depth .pkt { box-shadow: 4px 4px 0 var(--shade-a); }
+/* will-change: transform は付けない。付けると、層が作られたときの縮尺（pop の途中の 0.6 など）でラスタが固定され、止まったあともぼやける
+ * （scripts/same-frame.mjs で見つかった）。付けないと、拡大縮小の途中のコマで縁の色が 1〜2/255 揺れることがある（見た目は同じ） */
+
+/* ---------- 章の扉（engine.js の buildDoor。場面の chapter: { title, bridge }） ---------- */
+.door-no { position: absolute; left: 0; width: 1920px; top: 270px; display: flex; justify-content: center; }
+.door-no span { height: 60px; padding: 0 30px; border-radius: 30px; display: flex; align-items: center; font-size: 32px; font-weight: 800;
+  letter-spacing: 0.04em; background: var(--ink); color: var(--white); border: 3px solid var(--ink); }
+.door-ttl { position: absolute; left: 80px; width: 1760px; top: 362px; text-align: center; font-size: 72px; font-weight: 800; line-height: 1.2;
+  white-space: pre; font-feature-settings: "palt"; }
+.door-br { position: absolute; left: 160px; width: 1600px; top: 486px; text-align: center; font-size: 38px; font-weight: 600; line-height: 1.55; white-space: pre; }
+.door-strip { position: absolute; left: 360px; width: 1200px; top: 730px; height: 80px; display: flex; gap: 16px; }
+.door-strip .ds { position: relative; flex: 1; }
+.door-strip .ds-bar { height: 18px; border-radius: 9px; border: 3px solid var(--gray); background: var(--white); }
+.door-strip .ds.past .ds-bar { background: var(--done); border-color: var(--done); }
+.door-strip .ds-no { margin-top: 14px; text-align: center; font-size: 26px; font-weight: 800; color: var(--gray); }
+.door-strip .ds.past .ds-no { color: var(--ink); }
+.door-dot { position: absolute; top: -6px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); border: 4px solid var(--white); }

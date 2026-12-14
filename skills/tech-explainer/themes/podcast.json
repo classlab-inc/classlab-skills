@@ -1,0 +1,19 @@
+{
+  "name": "podcast",
+  "description": "番組の 3 色（チャコール・グレー・ライム）と白。平ら（疑似 3D なし）。第 12 回の動画エンジンと同じ見た目",
+  "colors": {
+    "ink": "#222222",
+    "gray": "#BFBFBF",
+    "accent": "#C4F000",
+    "white": "#FFFFFF",
+    "bg": "#FFFFFF",
+    "warn": "#FF6A3D",
+    "onAccent": "#222222",
+    "done": "#222222",
+    "shade": "#222222"
+  },
+  "markOpacity": 1,
+  "depth": { "on": false, "size": 0, "side": 0.5, "shadow": 0 },
+  "font": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", sans-serif",
+  "mono": "\"SF Mono\", Menlo, Consolas, \"Hiragino Sans\", monospace"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "dark",
+  "description": "手本（algomaster）に近い暗い地。強調はシアン、完了は緑、警告は橙。疑似 3D の厚みと影を強めに",
+  "colors": {
+    "ink": "#E8EEF6",
+    "gray": "#4B5869",
+    "accent": "#38D6F0",
+    "white": "#1A2230",
+    "bg": "#0A0E14",
+    "warn": "#FB923C",
+    "onAccent": "#04121A",
+    "done": "#34D399",
+    "shade": "#000000"
+  },
+  "markOpacity": 0.4,
+  "depth": { "on": true, "size": 10, "side": 0.55, "shadow": 0.5 },
+  "font": "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", sans-serif",
+  "mono": "\"SF Mono\", Menlo, Consolas, \"Hiragino Sans\", monospace"
+}
